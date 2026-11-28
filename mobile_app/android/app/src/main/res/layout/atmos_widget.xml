@@ -21,45 +21,58 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Atmos"
-            android:textColor="#E2E8F0"
-            android:textSize="14sp"
+            android:textColor="#F8FAFC"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
-        <TextView
+        <ImageView
             android:id="@+id/widget_refresh"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:gravity="center"
-            android:text="↻"
-            android:textColor="#38BDF8"
-            android:textSize="16sp" />
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Atmos"
+            android:src="@drawable/ic_launcher_fg" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/widget_temp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="--°"
-        android:textColor="#FFFFFF"
-        android:textSize="40sp"
-        android:textStyle="bold" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_temp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="--°"
+            android:textColor="#FFFFFF"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="Weather"
+            android:src="@drawable/ic_weather_badge" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/widget_condition"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tap to open"
-        android:textColor="#CBD5E1"
-        android:textSize="13sp" />
+        android:text="Loading..."
+        android:textColor="#E2E8F0"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/widget_meta"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="H:--° L:--°"
-        android:textColor="#94A3B8"
+        android:layout_marginTop="2dp"
+        android:text="H:--° / L:--°  •  --%"
+        android:textColor="#CBD5E1"
         android:textSize="11sp" />
 
 </LinearLayout>
