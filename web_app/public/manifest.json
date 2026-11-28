@@ -8,7 +8,10 @@
   "orientation": "portrait-primary",
   "background_color": "#070B14",
   "theme_color": "#070B14",
-  "categories": ["weather", "lifestyle"],
+  "categories": [
+    "weather",
+    "lifestyle"
+  ],
   "lang": "en",
   "icons": [
     {

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Maskable: safe zone is inner 80% — keep all content inside 102..410 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A5F" />
+      <stop offset="100%" stop-color="#070B14" />
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBD07C" />
+      <stop offset="100%" stop-color="#B8864B" />
+    </linearGradient>
+  </defs>
+  <!-- Full bleed background (required for maskable) -->
+  <rect width="512" height="512" fill="url(#bg)" />
+  <!-- Accent glow -->
+  <ellipse cx="340" cy="160" rx="180" ry="150" fill="#38BDF8" opacity="0.14"/>
+  <!-- Sun -->
+  <circle cx="316" cy="192" r="68" fill="url(#sun)" opacity="0.97"/>
+  <!-- Cloud -->
+  <ellipse cx="232" cy="316" rx="120" ry="52" fill="#F8FAFC" opacity="0.97"/>
+  <ellipse cx="174" cy="300" rx="74" ry="50" fill="#F8FAFC" opacity="0.97"/>
+  <ellipse cx="298" cy="292" rx="66" ry="44" fill="#F8FAFC" opacity="0.90"/>
+  <!-- Rain -->
+  <line x1="175" y1="376" x2="164" y2="408" stroke="#93C5FD" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+  <line x1="232" y1="384" x2="221" y2="416" stroke="#93C5FD" stroke-width="9" stroke-linecap="round" opacity="0.60"/>
+  <line x1="289" y1="376" x2="278" y2="408" stroke="#93C5FD" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+</svg>
+
