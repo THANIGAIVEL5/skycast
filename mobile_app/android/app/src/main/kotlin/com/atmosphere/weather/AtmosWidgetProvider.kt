@@ -74,7 +74,7 @@ object AtmosWidgetUpdater {
                 val apiUrl =
                     "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon" +
                         "&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m" +
-                        "&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1"
+                        "&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2"
 
                 val conn = (URL(apiUrl).openConnection() as HttpURLConnection).apply {
                     connectTimeout = 8000
@@ -112,6 +112,16 @@ object AtmosWidgetUpdater {
                 if (layoutResId == R.layout.atmos_widget_strip || layoutResId == R.layout.atmos_widget_card) {
                     val times = hourly.getJSONArray("time")
                     val temps = hourly.getJSONArray("temperature_2m")
+                    val currentPrefix = cur.optString("time", "").take(13) // YYYY-MM-DDTHH
+                    var startIdx = 0
+                    if (currentPrefix.isNotEmpty()) {
+                        for (idx in 0 until times.length()) {
+                            if (times.getString(idx).startsWith(currentPrefix)) {
+                                startIdx = idx
+                                break
+                            }
+                        }
+                    }
                     val hrIds = intArrayOf(
                         R.id.widget_hr_0,
                         R.id.widget_hr_1,
@@ -119,9 +129,10 @@ object AtmosWidgetUpdater {
                         R.id.widget_hr_3
                     )
                     for (i in hrIds.indices) {
-                        if (i < temps.length()) {
-                            val label = if (i == 0) "Now" else formatHourLabel(times.getString(i))
-                            val t = Math.round(temps.getDouble(i))
+                        val idx = startIdx + i
+                        if (idx < temps.length()) {
+                            val label = if (i == 0) "Now" else formatHourLabel(times.getString(idx))
+                            val t = Math.round(temps.getDouble(idx))
                             views.setTextViewText(hrIds[i], "$label\n${t}°")
                         }
                     }
