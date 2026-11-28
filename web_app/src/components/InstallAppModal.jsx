@@ -104,7 +104,7 @@ export default function InstallAppModal({
                 />
                 <div>
                   <h2 style={{ fontSize: '18px', fontWeight: 700, lineHeight: 1.2 }}>
-                    Download Atmosphere
+                    Download Atmos
                   </h2>
                   <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
                     Install as a native app on Windows & Mobile
@@ -149,7 +149,7 @@ export default function InstallAppModal({
                 }}
               >
                 <CheckCircle2 size={18} />
-                <span>Atmosphere is already installed on this device!</span>
+                <span>Atmos is already installed on this device!</span>
               </div>
             ) : canPromptInstall ? (
               <button
@@ -291,7 +291,7 @@ export default function InstallAppModal({
                       <strong>Install app</strong> or <strong>Add to Home screen</strong>.
                     </li>
                     <li>
-                      Atmosphere will appear on your home screen and app drawer with full offline caching.
+                      Atmos will appear on your home screen and app drawer with full offline caching.
                     </li>
                   </ol>
                 </>

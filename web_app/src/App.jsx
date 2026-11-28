@@ -213,9 +213,9 @@ export default function App() {
           ? activeWeather.current.temperature_2m
           : (activeWeather.current.temperature_2m * 9) / 5 + 32
       );
-      document.title = `${t}°${unit} ${activeCity.name} — Atmosphere`;
+      document.title = `${t}°${unit} ${activeCity.name} — Atmos`;
     } else {
-      document.title = 'Atmosphere — Weather Widget';
+      document.title = 'Atmos — Weather Widget';
     }
   }, [activeWeather, activeCity, unit]);
 

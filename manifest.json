@@ -1,6 +1,6 @@
 {
-  "name": "Atmosphere — Premium Weather",
-  "short_name": "Atmosphere",
+  "name": "Atmos — Weather Widget",
+  "short_name": "Atmos",
   "description": "Beautiful animated weather widget with live forecasts, air quality, and atmospheric backgrounds.",
   "start_url": "./",
   "scope": "./",
@@ -8,7 +8,10 @@
   "orientation": "portrait-primary",
   "background_color": "#070B14",
   "theme_color": "#070B14",
-  "categories": ["weather", "lifestyle"],
+  "categories": [
+    "weather",
+    "lifestyle"
+  ],
   "lang": "en",
   "icons": [
     {

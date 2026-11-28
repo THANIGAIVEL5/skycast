@@ -1,29 +1,33 @@
 {
-  "name": "Atmosphere — Premium Weather",
-  "short_name": "Atmosphere",
+  "name": "Atmos — Weather Widget",
+  "short_name": "Atmos",
   "description": "Beautiful animated weather widget with live forecasts, air quality, and atmospheric backgrounds.",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#070B14",
   "theme_color": "#070B14",
-  "categories": ["weather", "lifestyle"],
+  "categories": [
+    "weather",
+    "lifestyle"
+  ],
   "lang": "en",
   "icons": [
     {
-      "src": "/icon-192.svg",
+      "src": "./icon-192.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.svg",
+      "src": "./icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable.svg",
+      "src": "./icon-maskable.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "maskable"
@@ -31,14 +35,14 @@
   ],
   "screenshots": [
     {
-      "src": "/screenshots/wide.svg",
+      "src": "./screenshots/wide.svg",
       "sizes": "1280x720",
       "type": "image/svg+xml",
       "form_factor": "wide",
       "label": "Dashboard view"
     },
     {
-      "src": "/screenshots/narrow.svg",
+      "src": "./screenshots/narrow.svg",
       "sizes": "390x844",
       "type": "image/svg+xml",
       "form_factor": "narrow",
@@ -49,9 +53,8 @@
     {
       "name": "Open Weather Dashboard",
       "short_name": "Dashboard",
-      "url": "/",
-      "icons": [{ "src": "/icon-192.svg", "sizes": "192x192" }]
+      "url": "./",
+      "icons": [{ "src": "./icon-192.svg", "sizes": "192x192" }]
     }
   ]
 }
-

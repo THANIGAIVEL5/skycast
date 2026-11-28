@@ -1,6 +1,6 @@
 {
-  "name": "Atmosphere — Premium Weather",
-  "short_name": "Atmosphere",
+  "name": "Atmos — Weather Widget",
+  "short_name": "Atmos",
   "description": "Beautiful animated weather widget with live forecasts, air quality, and atmospheric backgrounds.",
   "start_url": "./",
   "scope": "./",
@@ -54,7 +54,12 @@
       "name": "Open Weather Dashboard",
       "short_name": "Dashboard",
       "url": "./",
-      "icons": [{ "src": "./icon-192.svg", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "./icon-192.svg",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
