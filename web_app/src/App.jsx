@@ -46,7 +46,11 @@ export default function App() {
   const [unit, setUnit] = useState(() => localStorage.getItem(UNIT_KEY) || 'C');
   const [theme, setTheme] = useState(() => localStorage.getItem(THEME_KEY) || 'dark');
   const [bgTheme, setBgTheme] = useState(() => localStorage.getItem(BG_THEME_KEY) || 'auto');
-  const [viewMode, setViewMode] = useState('dashboard'); // 'dashboard' | 'widget'
+  const isStandaloneWidget =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('mode') === 'widget';
+
+  const [viewMode, setViewMode] = useState(isStandaloneWidget ? 'widget' : 'dashboard'); // 'dashboard' | 'widget'
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(() => {
@@ -228,27 +232,29 @@ export default function App() {
       <WeatherBackground category={conditionInfo.category} theme={theme} bgTheme={bgTheme} />
 
       <main className="dashboard-container">
-        <TopBar
-          cities={cities}
-          activeCityId={activeCity?.id}
-          onSelectCity={setActiveCityId}
-          onAddCity={handleAddCity}
-          onRemoveCity={handleRemoveCity}
-          onDetectGps={handleDetectGps}
-          onRefresh={() => loadCityWeather(activeCity, { force: true })}
-          isRefreshing={refreshing}
-          unit={unit}
-          onToggleUnit={() => setUnit((u) => (u === 'C' ? 'F' : 'C'))}
-          theme={theme}
-          onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-          bgTheme={bgTheme}
-          onCycleBgTheme={handleCycleBgTheme}
-          onOpenInstall={() => setInstallModalOpen(true)}
-          canPromptInstall={Boolean(deferredPrompt)}
-        />
+        {!isStandaloneWidget && (
+          <>
+            <TopBar
+              cities={cities}
+              activeCityId={activeCity?.id}
+              onSelectCity={setActiveCityId}
+              onAddCity={handleAddCity}
+              onRemoveCity={handleRemoveCity}
+              onDetectGps={handleDetectGps}
+              onRefresh={() => loadCityWeather(activeCity, { force: true })}
+              isRefreshing={refreshing}
+              unit={unit}
+              onToggleUnit={() => setUnit((u) => (u === 'C' ? 'F' : 'C'))}
+              theme={theme}
+              onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              bgTheme={bgTheme}
+              onCycleBgTheme={handleCycleBgTheme}
+              onOpenInstall={() => setInstallModalOpen(true)}
+              canPromptInstall={Boolean(deferredPrompt)}
+            />
 
-        {/* View Mode Switcher: Full Dashboard vs Compact Widget */}
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
+            {/* View Mode Switcher: Full Dashboard vs Compact Widget */}
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
           <div
             style={{
               display: 'inline-flex',
@@ -301,6 +307,8 @@ export default function App() {
             </button>
           </div>
         </div>
+          </>
+        )}
 
         {loading && !activeWeather ? (
           <LoadingSkeleton />

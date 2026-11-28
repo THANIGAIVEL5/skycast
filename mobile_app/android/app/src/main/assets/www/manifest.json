@@ -54,7 +54,12 @@
       "name": "Open Weather Dashboard",
       "short_name": "Dashboard",
       "url": "./",
-      "icons": [{ "src": "./icon-192.svg", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "./icon-192.svg",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

@@ -320,6 +320,59 @@ export default function InstallAppModal({
             {/* Portable single-file HTML download */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <a
+                href="./Atmos-Desktop-Widget.cmd"
+                download="Atmos-Desktop-Widget.cmd"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '12px 16px',
+                  borderRadius: '16px',
+                  background: 'var(--pill-bg)',
+                  border: '1px solid var(--glass-border)',
+                  color: 'var(--text-primary)',
+                  textDecoration: 'none',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                }}
+              >
+                <div>
+                  <div>Windows Desktop Floating Widget (.cmd)</div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 400 }}>
+                    Opens a borderless weather widget directly on your Windows desktop
+                  </div>
+                </div>
+                <Download size={16} color="#38BDF8" />
+              </a>
+
+              <a
+                href="https://github.com/THANIGAIVEL5/skycast/actions/workflows/build-android-apk.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '12px 16px',
+                  borderRadius: '16px',
+                  background: 'var(--pill-bg)',
+                  border: '1px solid var(--glass-border)',
+                  color: 'var(--text-primary)',
+                  textDecoration: 'none',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                }}
+              >
+                <div>
+                  <div>Android Home-Screen Widget (.apk)</div>
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 400 }}>
+                    Download APK to add Atmos to your phone's Widgets picker
+                  </div>
+                </div>
+                <Download size={16} color="#38BDF8" />
+              </a>
+
+              <a
                 href="./Atmosphere-Widget.html"
                 download="Atmosphere-Weather-Widget.html"
                 style={{
