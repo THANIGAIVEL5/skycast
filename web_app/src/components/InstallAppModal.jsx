@@ -346,9 +346,8 @@ export default function InstallAppModal({
               </a>
 
               <a
-                href="https://github.com/THANIGAIVEL5/skycast/actions/workflows/build-android-apk.yml"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="./Atmos-Weather.apk"
+                download="Atmos-Weather.apk"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
