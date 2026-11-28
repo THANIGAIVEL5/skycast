@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A5F" />
+      <stop offset="100%" stop-color="#070B14" />
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBD07C" />
+      <stop offset="100%" stop-color="#B8864B" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <!-- Background rounded rect -->
+  <rect width="192" height="192" rx="40" fill="url(#bg)" />
+  <!-- Glow overlay -->
+  <ellipse cx="140" cy="52" rx="80" ry="68" fill="url(#glow)" opacity="0.6"/>
+  <!-- Sun -->
+  <circle cx="124" cy="68" r="30" fill="url(#sun)" opacity="0.95"/>
+  <!-- Cloud body -->
+  <ellipse cx="90" cy="128" rx="52" ry="22" fill="#F8FAFC" opacity="0.96"/>
+  <ellipse cx="68" cy="122" rx="30" ry="20" fill="#F8FAFC" opacity="0.96"/>
+  <ellipse cx="118" cy="118" rx="28" ry="18" fill="#F8FAFC" opacity="0.88"/>
+  <!-- Rain drops -->
+  <line x1="68" y1="152" x2="62" y2="166" stroke="#93C5FD" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+  <line x1="90" y1="156" x2="84" y2="170" stroke="#93C5FD" stroke-width="4" stroke-linecap="round" opacity="0.60"/>
+  <line x1="112" y1="152" x2="106" y2="166" stroke="#93C5FD" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+</svg>
+

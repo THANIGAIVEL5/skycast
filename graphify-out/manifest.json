@@ -1,0 +1,296 @@
+{
+  "analysis_options.yaml": {
+    "mtime": 1795803131.809555,
+    "seen": 1795841746.9635634,
+    "ast_hash": "9f7ae5ec284428e165598013a97bd378",
+    "semantic_hash": "9f7ae5ec284428e165598013a97bd378"
+  },
+  "android/app/src/main/kotlin/com/example/weather_widget/MainActivity.kt": {
+    "mtime": 1795803116.2334318,
+    "seen": 1795841746.9635766,
+    "ast_hash": "d654f9be3e2bb0a978c10bf475104c9a",
+    "semantic_hash": "d654f9be3e2bb0a978c10bf475104c9a"
+  },
+  "android/app/src/main/kotlin/com/example/weather_widget/WeatherWidgetProvider.kt": {
+    "mtime": 1795803114.2484815,
+    "seen": 1795841746.9635828,
+    "ast_hash": "e80f72b592a75c2894c062aabb0a0762",
+    "semantic_hash": "e80f72b592a75c2894c062aabb0a0762"
+  },
+  "lib/main.dart": {
+    "mtime": 1795803093.1223726,
+    "seen": 1795841746.9635875,
+    "ast_hash": "b43e3ac161cb791bf348ad75ee35e960",
+    "semantic_hash": "b43e3ac161cb791bf348ad75ee35e960"
+  },
+  "lib/models/city_location.dart": {
+    "mtime": 1795803147.685997,
+    "seen": 1795841746.9635928,
+    "ast_hash": "09871004193ba487aa8fc845275a9fb3",
+    "semantic_hash": "09871004193ba487aa8fc845275a9fb3"
+  },
+  "lib/models/weather_models.dart": {
+    "mtime": 1795803147.6915479,
+    "seen": 1795841746.9635975,
+    "ast_hash": "14e94e2a404d3572bb4aa94c6e5a7c1b",
+    "semantic_hash": "14e94e2a404d3572bb4aa94c6e5a7c1b"
+  },
+  "lib/screens/home_screen.dart": {
+    "mtime": 1795803147.7044642,
+    "seen": 1795841746.9636028,
+    "ast_hash": "4e4072bb850138b689b8cd336fca9355",
+    "semantic_hash": "4e4072bb850138b689b8cd336fca9355"
+  },
+  "lib/services/home_widget_service.dart": {
+    "mtime": 1795803147.7148645,
+    "seen": 1795841746.9636073,
+    "ast_hash": "1f9d5146645e61d15b908724f87c3f95",
+    "semantic_hash": "1f9d5146645e61d15b908724f87c3f95"
+  },
+  "lib/services/location_service.dart": {
+    "mtime": 1795803147.717051,
+    "seen": 1795841746.9636118,
+    "ast_hash": "afb696d17ff60f6976fd105f671b6c9c",
+    "semantic_hash": "afb696d17ff60f6976fd105f671b6c9c"
+  },
+  "lib/services/storage_service.dart": {
+    "mtime": 1795802987.575097,
+    "seen": 1795841746.9636166,
+    "ast_hash": "1cb1da7f8dfadfd365b98d518fe54922",
+    "semantic_hash": "1cb1da7f8dfadfd365b98d518fe54922"
+  },
+  "lib/services/weather_service.dart": {
+    "mtime": 1795803147.7239053,
+    "seen": 1795841746.9636211,
+    "ast_hash": "953d0f0f28bee5d659d1f191a9163aeb",
+    "semantic_hash": "953d0f0f28bee5d659d1f191a9163aeb"
+  },
+  "lib/widgets/ambient_background.dart": {
+    "mtime": 1795803015.7800252,
+    "seen": 1795841746.9636261,
+    "ast_hash": "d9a6672bb508c77b30819cfc1933653e",
+    "semantic_hash": "d9a6672bb508c77b30819cfc1933653e"
+  },
+  "lib/widgets/animated_weather_icon.dart": {
+    "mtime": 1795803147.7375498,
+    "seen": 1795841746.9636312,
+    "ast_hash": "81295303a276480f1ee51e441475408a",
+    "semantic_hash": "81295303a276480f1ee51e441475408a"
+  },
+  "lib/widgets/city_search_sheet.dart": {
+    "mtime": 1795803147.7522862,
+    "seen": 1795841746.9636352,
+    "ast_hash": "6a3fd1cee8a5b4a85ded0e884b5ffc61",
+    "semantic_hash": "6a3fd1cee8a5b4a85ded0e884b5ffc61"
+  },
+  "lib/widgets/daily_forecast_list.dart": {
+    "mtime": 1795803147.771668,
+    "seen": 1795841746.9636397,
+    "ast_hash": "d52163a9393b56c9015c3f12211881cc",
+    "semantic_hash": "d52163a9393b56c9015c3f12211881cc"
+  },
+  "lib/widgets/glass_card.dart": {
+    "mtime": 1795803017.8053346,
+    "seen": 1795841746.9636445,
+    "ast_hash": "0a31df7aacc74262adf7d5836b61d579",
+    "semantic_hash": "0a31df7aacc74262adf7d5836b61d579"
+  },
+  "lib/widgets/hero_weather_card.dart": {
+    "mtime": 1795803147.7815824,
+    "seen": 1795841746.963649,
+    "ast_hash": "0c6d88ba660977dd1f3f845f6c938ab0",
+    "semantic_hash": "0c6d88ba660977dd1f3f845f6c938ab0"
+  },
+  "lib/widgets/hourly_forecast_strip.dart": {
+    "mtime": 1795803147.7920682,
+    "seen": 1795841746.9636533,
+    "ast_hash": "e8bcd02b0e32fccad4602471d87df03e",
+    "semantic_hash": "e8bcd02b0e32fccad4602471d87df03e"
+  },
+  "lib/widgets/offline_error_view.dart": {
+    "mtime": 1795803147.7989924,
+    "seen": 1795841746.963658,
+    "ast_hash": "89be8c0c8d725f91c5f85358064ec5ee",
+    "semantic_hash": "89be8c0c8d725f91c5f85358064ec5ee"
+  },
+  "lib/widgets/page_dot_indicator.dart": {
+    "mtime": 1795803147.8011632,
+    "seen": 1795841746.9636626,
+    "ast_hash": "6cbc28ac0b55d6b6231bfebb384fddfe",
+    "semantic_hash": "6cbc28ac0b55d6b6231bfebb384fddfe"
+  },
+  "lib/widgets/telemetry_grid.dart": {
+    "mtime": 1795803147.8061545,
+    "seen": 1795841746.9636672,
+    "ast_hash": "e5250acf1272e65fa36c8ef4486a450f",
+    "semantic_hash": "e5250acf1272e65fa36c8ef4486a450f"
+  },
+  "lib/widgets/weather_shimmer.dart": {
+    "mtime": 1795803147.8128295,
+    "seen": 1795841746.9636714,
+    "ast_hash": "7baa51e405885b059a8b5d34d3e7f07f",
+    "semantic_hash": "7baa51e405885b059a8b5d34d3e7f07f"
+  },
+  "pubspec.yaml": {
+    "mtime": 1795802962.5464997,
+    "seen": 1795841746.9636772,
+    "ast_hash": "329b5d72c7214be6298673f06c6a2e0e",
+    "semantic_hash": "329b5d72c7214be6298673f06c6a2e0e"
+  },
+  "test/weather_models_test.dart": {
+    "mtime": 1795803132.9315698,
+    "seen": 1795841746.9636817,
+    "ast_hash": "38e8de1d4d597530820f069401ef4fe1",
+    "semantic_hash": "38e8de1d4d597530820f069401ef4fe1"
+  },
+  "web_app/package.json": {
+    "mtime": 1795840063.462842,
+    "seen": 1795841746.963686,
+    "ast_hash": "85220ff862e24c053b2eff6e1c931677",
+    "semantic_hash": "85220ff862e24c053b2eff6e1c931677"
+  },
+  "web_app/src/App.jsx": {
+    "mtime": 1795841633.0835698,
+    "seen": 1795841746.9636908,
+    "ast_hash": "960a6a44ad87f5b496a1960d585aae96",
+    "semantic_hash": "960a6a44ad87f5b496a1960d585aae96"
+  },
+  "web_app/src/components/AirQualityCard.jsx": {
+    "mtime": 1795841633.2131174,
+    "seen": 1795841746.9636958,
+    "ast_hash": "8dc174dc73dce9458285f69bb276093e",
+    "semantic_hash": "8dc174dc73dce9458285f69bb276093e"
+  },
+  "web_app/src/components/AnimatedNumber.jsx": {
+    "mtime": 1795840391.5175855,
+    "seen": 1795841746.9637012,
+    "ast_hash": "49f4dd9e28e199b9d0f51f9471597566",
+    "semantic_hash": "49f4dd9e28e199b9d0f51f9471597566"
+  },
+  "web_app/src/components/AnimatedUiIcon.jsx": {
+    "mtime": 1795841349.8029575,
+    "seen": 1795841746.963707,
+    "ast_hash": "1596f2310b1af1b159fcc690792150b0",
+    "semantic_hash": "1596f2310b1af1b159fcc690792150b0"
+  },
+  "web_app/src/components/HourlyForecast.jsx": {
+    "mtime": 1795841633.4677072,
+    "seen": 1795841746.963712,
+    "ast_hash": "8bcb61a30209d8946be6215b1d03ed6f",
+    "semantic_hash": "8bcb61a30209d8946be6215b1d03ed6f"
+  },
+  "web_app/src/components/LiquidLogoMark.jsx": {
+    "mtime": 1795841633.705469,
+    "seen": 1795841746.9637165,
+    "ast_hash": "2d1a624f7d5689fa75e2a74f0de76961",
+    "semantic_hash": "2d1a624f7d5689fa75e2a74f0de76961"
+  },
+  "web_app/src/components/LoadingSkeleton.jsx": {
+    "mtime": 1795833677.2335765,
+    "seen": 1795841746.9637218,
+    "ast_hash": "074bba25aeccf5b4ea6502334e07f770",
+    "semantic_hash": "074bba25aeccf5b4ea6502334e07f770"
+  },
+  "web_app/src/components/MainWeatherCard.jsx": {
+    "mtime": 1795841633.8533425,
+    "seen": 1795841746.9637263,
+    "ast_hash": "860d0a96aac6a76a197e99a98e60af51",
+    "semantic_hash": "860d0a96aac6a76a197e99a98e60af51"
+  },
+  "web_app/src/components/SunriseSunsetCard.jsx": {
+    "mtime": 1795841633.9175408,
+    "seen": 1795841746.9637325,
+    "ast_hash": "fb824a89fe8c74c63b8903a7397e6ce4",
+    "semantic_hash": "fb824a89fe8c74c63b8903a7397e6ce4"
+  },
+  "web_app/src/components/TopBar.jsx": {
+    "mtime": 1795841634.02263,
+    "seen": 1795841746.9637375,
+    "ast_hash": "e4541bd6457bc401f63a9bfed3f6f19d",
+    "semantic_hash": "e4541bd6457bc401f63a9bfed3f6f19d"
+  },
+  "web_app/src/components/WeatherAlerts.jsx": {
+    "mtime": 1795841634.1181154,
+    "seen": 1795841746.9637425,
+    "ast_hash": "3e66ecc85c028d272fd65509300d0f63",
+    "semantic_hash": "3e66ecc85c028d272fd65509300d0f63"
+  },
+  "web_app/src/components/WeatherBackground.jsx": {
+    "mtime": 1795841171.367683,
+    "seen": 1795841746.963747,
+    "ast_hash": "17b7017d0a1bee06e644e4087586a9dd",
+    "semantic_hash": "17b7017d0a1bee06e644e4087586a9dd"
+  },
+  "web_app/src/components/WeatherDetailsGrid.jsx": {
+    "mtime": 1795841634.1997569,
+    "seen": 1795841746.9637518,
+    "ast_hash": "0951279a092da11599b5370f87c13ef1",
+    "semantic_hash": "0951279a092da11599b5370f87c13ef1"
+  },
+  "web_app/src/components/WeatherIcon.jsx": {
+    "mtime": 1795841634.2770133,
+    "seen": 1795841746.963756,
+    "ast_hash": "8c9f7237c724fe0634c9e53e7bce5927",
+    "semantic_hash": "8c9f7237c724fe0634c9e53e7bce5927"
+  },
+  "web_app/src/components/WeatherIllustration.jsx": {
+    "mtime": 1795833588.4995997,
+    "seen": 1795841746.9637606,
+    "ast_hash": "daf7a3c1fbfed18f19947a2fbdf07d14",
+    "semantic_hash": "daf7a3c1fbfed18f19947a2fbdf07d14"
+  },
+  "web_app/src/components/WeatherOrb3D.jsx": {
+    "mtime": 1795841010.4447277,
+    "seen": 1795841746.963765,
+    "ast_hash": "9b9af795fc50e9768e9ca904e7368885",
+    "semantic_hash": "9b9af795fc50e9768e9ca904e7368885"
+  },
+  "web_app/src/components/WeeklyForecast.jsx": {
+    "mtime": 1795841634.3606,
+    "seen": 1795841746.9637694,
+    "ast_hash": "989e58ea284622ea25247cc8b3b57057",
+    "semantic_hash": "989e58ea284622ea25247cc8b3b57057"
+  },
+  "web_app/src/components/WidgetStudio.jsx": {
+    "mtime": 1795841634.4942484,
+    "seen": 1795841746.9637742,
+    "ast_hash": "82cc10cb58f01c3e66f52c6d8f4e979a",
+    "semantic_hash": "82cc10cb58f01c3e66f52c6d8f4e979a"
+  },
+  "web_app/src/components/WindStatusCard.jsx": {
+    "mtime": 1795841634.6069267,
+    "seen": 1795841746.9637802,
+    "ast_hash": "390e545919af4d78fdfc70fe12be6e10",
+    "semantic_hash": "390e545919af4d78fdfc70fe12be6e10"
+  },
+  "web_app/src/index.css": {
+    "mtime": 1795841319.81835,
+    "seen": 1795841746.9637847,
+    "ast_hash": "0c4b75ecb5d487509ae44e52e9cd0ffd",
+    "semantic_hash": "0c4b75ecb5d487509ae44e52e9cd0ffd"
+  },
+  "web_app/src/main.jsx": {
+    "mtime": 1795833681.5677915,
+    "seen": 1795841746.96379,
+    "ast_hash": "ec05c83d9bfed70d888b2da13f269eef",
+    "semantic_hash": "ec05c83d9bfed70d888b2da13f269eef"
+  },
+  "web_app/src/services/weatherApi.js": {
+    "mtime": 1795833552.1490438,
+    "seen": 1795841746.9637945,
+    "ast_hash": "e418eea46c8fed35f7ff9865fc722115",
+    "semantic_hash": "e418eea46c8fed35f7ff9865fc722115"
+  },
+  "web_app/src/utils/weatherUtils.js": {
+    "mtime": 1795833549.9313297,
+    "seen": 1795841746.9637997,
+    "ast_hash": "56a05a9bf98926eaa648b5804c388c14",
+    "semantic_hash": "56a05a9bf98926eaa648b5804c388c14"
+  },
+  "web_app/vite.config.js": {
+    "mtime": 1795833512.4412937,
+    "seen": 1795841746.9638047,
+    "ast_hash": "a36ed08efc9bdec45442e4f6066d2a8a",
+    "semantic_hash": "a36ed08efc9bdec45442e4f6066d2a8a"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+web_app/node_modules/
+web_app/dist/
+web_app/.vite/
+mobile_app/android/.gradle/
+mobile_app/android/build/
+mobile_app/android/app/build/
+mobile_app/android/local.properties
+.dart_tool/
+build/
+*.log
+.DS_Store
+Thumbs.db

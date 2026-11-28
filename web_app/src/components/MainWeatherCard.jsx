@@ -1,0 +1,172 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Clock, MapPin, Sunrise, Sunset } from 'lucide-react';
+import AnimatedNumber from './AnimatedNumber';
+import AnimatedUiIcon from './AnimatedUiIcon';
+import WeatherOrb3D from './WeatherOrb3D';
+import { formatClockTime, formatTemp, mapWmoCondition, uvCategory } from '../utils/weatherUtils';
+
+export default function MainWeatherCard({ city, weather, unit }) {
+  const cur = weather.current;
+  const today = weather.daily?.[0];
+  const { category, label } = mapWmoCondition(cur.weather_code, cur.is_day === 1);
+
+  const updatedText = weather.fetchedAt
+    ? new Date(weather.fetchedAt).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : '--:--';
+
+  return (
+    <motion.section
+      className="glass-card hero-stage"
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+    >
+      {/* Top location & timestamp strip */}
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '12px',
+          marginBottom: '24px',
+        }}
+      >
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '6px 14px 6px 8px',
+            borderRadius: '999px',
+            background: 'var(--pill-bg)',
+            border: '1px solid var(--glass-border)',
+          }}
+        >
+          <span
+            style={{
+              width: 26,
+              height: 26,
+              borderRadius: '50%',
+              background: 'rgba(14, 165, 233, 0.18)',
+              display: 'grid',
+              placeItems: 'center',
+            }}
+          >
+            <AnimatedUiIcon icon={MapPin} size={14} color="#7DA6C9" variant="float" />
+          </span>
+          <span style={{ fontSize: '14px', fontWeight: 600 }}>{city.name}</span>
+          {city.country && (
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+              {city.country}
+            </span>
+          )}
+        </div>
+
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            padding: '6px 12px',
+            borderRadius: '999px',
+            background: 'var(--pill-bg)',
+            border: '1px solid var(--divider)',
+            fontSize: '12px',
+            color: 'var(--text-secondary)',
+          }}
+        >
+          <AnimatedUiIcon icon={Clock} size={13} variant="pulse" />
+          <span>Updated {updatedText}</span>
+        </div>
+      </div>
+
+      {/* Open Atmospheric Hero (Image 3 inspired) */}
+      <div className="hero-split">
+        <div style={{ minWidth: 0 }}>
+          <h1
+            style={{
+              fontSize: 'clamp(36px, 5.2vw, 58px)',
+              fontWeight: 600,
+              letterSpacing: '-1.4px',
+              lineHeight: 1.04,
+              overflowWrap: 'break-word',
+            }}
+          >
+            {label}
+          </h1>
+          <p
+            style={{
+              fontSize: '15px',
+              color: 'var(--text-secondary)',
+              marginTop: '10px',
+              maxWidth: '460px',
+              lineHeight: 1.5,
+            }}
+          >
+            Feels like <strong>{formatTemp(cur.apparent_temperature, unit, true)}</strong> with{' '}
+            {Math.round(cur.relative_humidity_2m)}% humidity and UV index{' '}
+            <strong>{(cur.uv_index ?? 0).toFixed(1)}</strong> ({uvCategory(cur.uv_index ?? 0)}).
+          </p>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'baseline',
+              gap: '24px',
+              marginTop: '24px',
+            }}
+          >
+            <span
+              style={{
+                fontSize: 'clamp(72px, 11vw, 108px)',
+                fontWeight: 300,
+                lineHeight: 0.9,
+                letterSpacing: '-5px',
+              }}
+            >
+              <AnimatedNumber
+                value={unit === 'C' ? cur.temperature_2m : (cur.temperature_2m * 9) / 5 + 32}
+              />
+              °{unit}
+            </span>
+
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+                fontSize: '13px',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <div style={{ display: 'flex', gap: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                <span>High {formatTemp(today?.maxTemp, unit)}</span>
+                <span style={{ color: 'var(--text-secondary)' }}>
+                  Low {formatTemp(today?.minTemp, unit)}
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: '14px' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  <AnimatedUiIcon icon={Sunrise} size={14} color="#D4A359" variant="float" />
+                  {formatClockTime(today?.sunrise)}
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  <AnimatedUiIcon icon={Sunset} size={14} color="#C98A5B" variant="float" />
+                  {formatClockTime(today?.sunset)}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <WeatherOrb3D category={category} size={156} />
+      </div>
+    </motion.section>
+  );
+}
