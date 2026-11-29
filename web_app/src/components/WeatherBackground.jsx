@@ -146,16 +146,21 @@ export default function WeatherBackground({
   const fallbackBg = CSS_FALLBACK[theme]?.[activeKey] || CSS_FALLBACK[theme].sunny;
   const orbs = AURORA_ORBS[activeKey] || AURORA_ORBS.sunny;
 
-  /* Rain / snow particles — 36 drops */
+  const isPhoneChip = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    return window.innerWidth < 768 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  }, []);
+
+  /* Rain / snow particles — 20 on phone chip, 36 on laptop/desktop */
   const particles = useMemo(
     () =>
-      Array.from({ length: 36 }, (_, i) => ({
+      Array.from({ length: isPhoneChip ? 20 : 36 }, (_, i) => ({
         id: i,
-        left: `${(i * 2.78) % 100}%`,
+        left: `${(i * (isPhoneChip ? 5.0 : 2.78)) % 100}%`,
         delay: `${(i * 0.11) % 4}s`,
         angle: category === 'stormy' ? (i % 2 === 0 ? '-15deg' : '-22deg') : '0deg',
       })),
-    [category]
+    [category, isPhoneChip]
   );
 
   /* Stars for night */
@@ -225,7 +230,7 @@ export default function WeatherBackground({
               opacity: isDark ? 0.52 : 0.62,
               pointerEvents: 'none',
             }}
-            pixelDensity={1}
+            pixelDensity={isPhoneChip ? 0.85 : 1}
             fov={45}
           >
             <ShaderGradient

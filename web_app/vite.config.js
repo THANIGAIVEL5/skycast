@@ -77,6 +77,18 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    chunkSizeWarningLimit: 700,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'motion-vendor': ['framer-motion'],
+          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei', '@shadergradient/react'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     host: true,

@@ -589,6 +589,10 @@ function SculptedWeatherCharacter({ category }) {
 export default function WeatherOrb3D({ category = 'sunny', size = 164 }) {
   const [contextLost, setContextLost] = useState(false);
   const pal = CHARACTER_PALETTES[category] || CHARACTER_PALETTES.sunny;
+  const isPhoneChip = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    return window.innerWidth < 768 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  }, []);
 
   if (contextLost) {
     return (
@@ -606,7 +610,8 @@ export default function WeatherOrb3D({ category = 'sunny', size = 164 }) {
       <OrbBoundary fallback={<WeatherIllustration category={category} size={size} />}>
         <Canvas
           camera={{ position: [0, 0.22, 3.5], fov: 42 }}
-          dpr={[1, 2]}
+          dpr={isPhoneChip ? [1, 1.5] : [1, 2]}
+          gl={{ antialias: !isPhoneChip, powerPreference: isPhoneChip ? 'low-power' : 'high-performance' }}
           onCreated={({ gl }) => {
             gl.domElement.addEventListener('webglcontextlost', (e) => {
               e.preventDefault();
@@ -627,7 +632,7 @@ export default function WeatherOrb3D({ category = 'sunny', size = 164 }) {
           {category === 'rainy' && <RainStreaks />}
 
           <Sparkles
-            count={category === 'snowy' ? 24 : 14}
+            count={isPhoneChip ? 8 : (category === 'snowy' ? 24 : 14)}
             scale={[2.4, 2.4, 1.4]}
             size={category === 'snowy' ? 3 : 2.2}
             speed={category === 'stormy' ? 1.1 : 0.45}
@@ -635,13 +640,15 @@ export default function WeatherOrb3D({ category = 'sunny', size = 164 }) {
             color={pal.sparkle}
           />
 
-          <ContactShadows
-            position={[0, -1.08, 0]}
-            opacity={0.45}
-            scale={3}
-            blur={2.2}
-            far={2}
-          />
+          {!isPhoneChip && (
+            <ContactShadows
+              position={[0, -1.08, 0]}
+              opacity={0.45}
+              scale={3}
+              blur={2.2}
+              far={2}
+            />
+          )}
         </Canvas>
       </OrbBoundary>
     </div>
