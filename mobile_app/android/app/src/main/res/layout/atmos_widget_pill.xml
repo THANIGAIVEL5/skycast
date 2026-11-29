@@ -13,7 +13,7 @@
         android:layout_width="46dp"
         android:layout_height="46dp"
         android:contentDescription="Weather Character"
-        android:src="@drawable/ic_char_sunny" />
+        android:src="@drawable/char_sunny" />
 
     <LinearLayout
         android:layout_width="0dp"

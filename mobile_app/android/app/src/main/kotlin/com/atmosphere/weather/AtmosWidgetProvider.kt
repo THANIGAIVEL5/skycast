@@ -166,11 +166,11 @@ object AtmosWidgetUpdater {
     }
 
     private fun pickCharacterDrawable(code: Int, isDay: Boolean): Int = when (code) {
-        95, 96, 99 -> R.drawable.ic_char_stormy
-        71, 73, 75, 77, 85, 86 -> R.drawable.ic_char_snowy
-        51, 53, 55, 61, 63, 65, 80, 81, 82 -> R.drawable.ic_char_rainy
-        3, 45, 48 -> R.drawable.ic_char_cloudy
-        0, 1, 2 -> if (isDay) R.drawable.ic_char_sunny else R.drawable.ic_char_night
-        else -> if (isDay) R.drawable.ic_char_sunny else R.drawable.ic_char_night
+        95, 96, 99 -> R.drawable.char_stormy
+        71, 73, 75, 77, 85, 86 -> R.drawable.char_snowy
+        51, 53, 55, 61, 63, 65, 80, 81, 82 -> R.drawable.char_rainy
+        3, 45, 48 -> R.drawable.char_cloudy
+        0, 1, 2 -> if (isDay) R.drawable.char_sunny else R.drawable.char_night
+        else -> if (isDay) R.drawable.char_sunny else R.drawable.char_night
     }
 }
