@@ -73,7 +73,7 @@ object AtmosWidgetUpdater {
 
                 val apiUrl =
                     "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon" +
-                        "&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m" +
+                        "&current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m" +
                         "&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2"
 
                 val conn = (URL(apiUrl).openConnection() as HttpURLConnection).apply {
@@ -91,6 +91,7 @@ object AtmosWidgetUpdater {
                 val temp = Math.round(cur.getDouble("temperature_2m"))
                 val feels = Math.round(cur.getDouble("apparent_temperature"))
                 val code = cur.getInt("weather_code")
+                val isDay = cur.optInt("is_day", 1) == 1
                 val humidity = cur.getInt("relative_humidity_2m")
                 val wind = Math.round(cur.getDouble("wind_speed_10m"))
                 val hi = Math.round(daily.getJSONArray("temperature_2m_max").getDouble(0))
@@ -98,7 +99,8 @@ object AtmosWidgetUpdater {
 
                 views.setTextViewText(R.id.widget_city, city)
                 views.setTextViewText(R.id.widget_temp, "${temp}°")
-                views.setTextViewText(R.id.widget_condition, mapWmoLabel(code))
+                views.setTextViewText(R.id.widget_condition, mapWmoLabel(code, isDay))
+                views.setImageViewResource(R.id.widget_character, pickCharacterDrawable(code, isDay))
 
                 if (layoutResId == R.layout.atmos_widget || layoutResId == R.layout.atmos_widget_card) {
                     views.setTextViewText(R.id.widget_meta, "H:${hi}° / L:${lo}°  •  ${humidity}%")
@@ -152,14 +154,23 @@ object AtmosWidgetUpdater {
         return "$h12${if (hr >= 12) "p" else "a"}"
     }
 
-    private fun mapWmoLabel(code: Int): String = when (code) {
-        0 -> "Clear Sky"
-        1, 2 -> "Partly Cloudy"
+    private fun mapWmoLabel(code: Int, isDay: Boolean): String = when (code) {
+        0 -> if (isDay) "Clear Sky" else "Clear Night"
+        1, 2 -> if (isDay) "Partly Cloudy" else "Cloudy Night"
         3 -> "Overcast"
         45, 48 -> "Foggy"
         51, 53, 55, 61, 63, 65, 80, 81, 82 -> "Rainy"
         71, 73, 75, 77, 85, 86 -> "Snowy"
         95, 96, 99 -> "Stormy"
         else -> "Fair"
+    }
+
+    private fun pickCharacterDrawable(code: Int, isDay: Boolean): Int = when (code) {
+        95, 96, 99 -> R.drawable.ic_char_stormy
+        71, 73, 75, 77, 85, 86 -> R.drawable.ic_char_snowy
+        51, 53, 55, 61, 63, 65, 80, 81, 82 -> R.drawable.ic_char_rainy
+        3, 45, 48 -> R.drawable.ic_char_cloudy
+        0, 1, 2 -> if (isDay) R.drawable.ic_char_sunny else R.drawable.ic_char_night
+        else -> if (isDay) R.drawable.ic_char_sunny else R.drawable.ic_char_night
     }
 }

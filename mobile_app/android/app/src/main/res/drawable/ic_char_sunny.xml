@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Ground shadow -->
+    <path android:fillColor="#44000000" android:pathData="M48,86m-18,0a18,4 0,1 1,36 0a18,4 0,1 1,-36 0" />
+    <!-- Sun glow behind -->
+    <path android:fillColor="#44FBBF24" android:pathData="M72,22m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+    <path android:fillColor="#FBBF24" android:pathData="M72,22m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    <!-- Legs & shoes -->
+    <path android:fillColor="#1E3A5F" android:pathData="M39,66h7v13h-7z M50,66h7v13h-7z" />
+    <path android:fillColor="#F59E0B" android:pathData="M37,77h10a3,3 0,0 1,0 6h-10a3,3 0,0 1,0 -6z M49,77h10a3,3 0,0 1,0 6h-10a3,3 0,0 1,0 -6z" />
+    <!-- Arms -->
+    <path android:fillColor="#FBBF24" android:pathData="M26,48a4,4 0,0 1,5 -2l6,5a4,4 0,0 1,-5 6l-6,-5a4,4 0,0 1,0 -4z" />
+    <path android:fillColor="#FBBF24" android:pathData="M70,48a4,4 0,0 0,-5 -2l-6,5a4,4 0,0 0,5 6l6,-5a4,4 0,0 0,0 -4z" />
+    <!-- Body (warm yellow tee) -->
+    <path android:fillColor="#F59E0B" android:pathData="M36,44h24a8,8 0,0 1,8 8v12a6,6 0,0 1,-6 6h-28a6,6 0,0 1,-6 -6v-12a8,8 0,0 1,8 -8z" />
+    <path android:fillColor="#FDE68A" android:fillAlpha="0.35" android:pathData="M37,46h10v18h-10z" />
+    <!-- Head -->
+    <path android:fillColor="#FCD5B5" android:pathData="M48,28m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+    <!-- Hair -->
+    <path android:fillColor="#3B2314" android:pathData="M34,25c0,-9 6,-13 14,-13s14,4 14,13c-3,-4 -8,-5 -14,-5s-11,1 -14,5z" />
+    <!-- Sunglasses -->
+    <path android:fillColor="#0F172A" android:pathData="M36,25h10a2,2 0,0 1,2 2v4a4,4 0,0 1,-4 4h-6a4,4 0,0 1,-4 -4v-4a2,2 0,0 1,2 -2z M50,25h10a2,2 0,0 1,2 2v4a4,4 0,0 1,-4 4h-6a4,4 0,0 1,-4 -4v-4a2,2 0,0 1,2 -2z" />
+    <path android:strokeColor="#0F172A" android:strokeWidth="2" android:pathData="M46,27h4" />
+    <!-- Smile & cheeks -->
+    <path android:fillColor="#FB7185" android:fillAlpha="0.45" android:pathData="M37,33m-2.5,0a2.5,1.8 0,1 1,5 0a2.5,1.8 0,1 1,-5 0 M59,33m-2.5,0a2.5,1.8 0,1 1,5 0a2.5,1.8 0,1 1,-5 0" />
+    <path android:strokeColor="#7C2D12" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M44,36q4,3 8,0" />
+</vector>

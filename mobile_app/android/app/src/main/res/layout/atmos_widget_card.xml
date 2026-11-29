@@ -75,10 +75,11 @@
         </LinearLayout>
 
         <ImageView
-            android:layout_width="76dp"
-            android:layout_height="76dp"
-            android:contentDescription="Weather"
-            android:src="@drawable/ic_weather_badge" />
+            android:id="@+id/widget_character"
+            android:layout_width="92dp"
+            android:layout_height="92dp"
+            android:contentDescription="Weather Character"
+            android:src="@drawable/ic_char_sunny" />
     </LinearLayout>
 
     <TextView
