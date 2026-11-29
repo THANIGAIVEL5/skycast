@@ -50,12 +50,30 @@
             android:textSize="40sp"
             android:textStyle="bold" />
 
-        <ImageView
-            android:id="@+id/widget_character"
+        <ViewFlipper
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:contentDescription="Weather Character"
-            android:src="@drawable/char_sunny" />
+            android:autoStart="true"
+            android:flipInterval="480">
+            <ImageView
+                android:id="@+id/widget_char_f1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Weather Character"
+                android:src="@drawable/char_sunny" />
+            <ImageView
+                android:id="@+id/widget_char_f2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Weather Character"
+                android:src="@drawable/char_sunny_f2" />
+            <ImageView
+                android:id="@+id/widget_char_f3"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Weather Character"
+                android:src="@drawable/char_sunny_f3" />
+        </ViewFlipper>
     </LinearLayout>
 
     <TextView

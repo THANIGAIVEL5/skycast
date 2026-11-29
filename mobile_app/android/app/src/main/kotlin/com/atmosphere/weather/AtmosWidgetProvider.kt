@@ -100,7 +100,10 @@ object AtmosWidgetUpdater {
                 views.setTextViewText(R.id.widget_city, city)
                 views.setTextViewText(R.id.widget_temp, "${temp}°")
                 views.setTextViewText(R.id.widget_condition, mapWmoLabel(code, isDay))
-                views.setImageViewResource(R.id.widget_character, pickCharacterDrawable(code, isDay))
+                val (f1, f2, f3) = pickCharacterFrames(code, isDay)
+                views.setImageViewResource(R.id.widget_char_f1, f1)
+                views.setImageViewResource(R.id.widget_char_f2, f2)
+                views.setImageViewResource(R.id.widget_char_f3, f3)
 
                 if (layoutResId == R.layout.atmos_widget || layoutResId == R.layout.atmos_widget_card) {
                     views.setTextViewText(R.id.widget_meta, "H:${hi}° / L:${lo}°  •  ${humidity}%")
@@ -165,12 +168,20 @@ object AtmosWidgetUpdater {
         else -> "Fair"
     }
 
-    private fun pickCharacterDrawable(code: Int, isDay: Boolean): Int = when (code) {
-        95, 96, 99 -> R.drawable.char_stormy
-        71, 73, 75, 77, 85, 86 -> R.drawable.char_snowy
-        51, 53, 55, 61, 63, 65, 80, 81, 82 -> R.drawable.char_rainy
-        3, 45, 48 -> R.drawable.char_cloudy
-        0, 1, 2 -> if (isDay) R.drawable.char_sunny else R.drawable.char_night
-        else -> if (isDay) R.drawable.char_sunny else R.drawable.char_night
+    private fun pickCharacterFrames(code: Int, isDay: Boolean): Triple<Int, Int, Int> = when (code) {
+        95, 96, 99 -> Triple(R.drawable.char_stormy, R.drawable.char_stormy_f2, R.drawable.char_stormy_f3)
+        71, 73, 75, 77, 85, 86 -> Triple(R.drawable.char_snowy, R.drawable.char_snowy_f2, R.drawable.char_snowy_f3)
+        51, 53, 55, 61, 63, 65, 80, 81, 82 -> Triple(R.drawable.char_rainy, R.drawable.char_rainy_f2, R.drawable.char_rainy_f3)
+        3, 45, 48 -> Triple(R.drawable.char_cloudy, R.drawable.char_cloudy_f2, R.drawable.char_cloudy_f3)
+        0, 1, 2 -> if (isDay) {
+            Triple(R.drawable.char_sunny, R.drawable.char_sunny_f2, R.drawable.char_sunny_f3)
+        } else {
+            Triple(R.drawable.char_night, R.drawable.char_night_f2, R.drawable.char_night_f3)
+        }
+        else -> if (isDay) {
+            Triple(R.drawable.char_sunny, R.drawable.char_sunny_f2, R.drawable.char_sunny_f3)
+        } else {
+            Triple(R.drawable.char_night, R.drawable.char_night_f2, R.drawable.char_night_f3)
+        }
     }
 }
