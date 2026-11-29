@@ -30,7 +30,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:contentDescription="Atmos"
-            android:src="@drawable/ic_launcher_fg" />
+            android:src="@drawable/ic_atmos_logo" />
     </LinearLayout>
 
     <LinearLayout
