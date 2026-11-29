@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:initialLayout="@layout/atmos_widget_pill"
-    android:previewLayout="@layout/atmos_widget_pill"
+    android:previewLayout="@layout/preview_widget_pill"
     android:previewImage="@drawable/char_sunny"
     android:minWidth="140dp"
     android:minHeight="56dp"

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:initialLayout="@layout/atmos_widget_card"
-    android:previewLayout="@layout/atmos_widget_card"
+    android:previewLayout="@layout/preview_widget_card"
     android:previewImage="@drawable/char_sunny"
     android:minWidth="250dp"
     android:minHeight="250dp"
