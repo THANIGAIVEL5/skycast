@@ -9,7 +9,10 @@ targets:
     platform: iOS
     sources:
       - path: AtmosphereApp.swift
+      - path: AtmosAppViewModel.swift
+      - path: AtmosDashboardView.swift
       - path: WeatherWebView.swift
+      - path: Shared
       - path: Assets.xcassets
       - path: www
         type: folder
@@ -32,12 +35,16 @@ targets:
     dependencies:
       - target: AtmosWidgetExtension
         embed: true
+      - sdk: CoreLocation.framework
+      - sdk: WidgetKit.framework
 
   AtmosWidgetExtension:
     type: app-extension
     platform: iOS
     sources:
       - path: AtmosWidget.swift
+      - path: Shared
+      - path: Assets.xcassets
     info:
       path: WidgetInfo.plist
       properties:
