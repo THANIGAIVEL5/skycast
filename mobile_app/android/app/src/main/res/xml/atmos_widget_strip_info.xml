@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:initialLayout="@layout/atmos_widget_strip"
+    android:previewLayout="@layout/atmos_widget_strip"
+    android:previewImage="@drawable/char_sunny"
     android:minWidth="250dp"
     android:minHeight="110dp"
     android:targetCellWidth="4"
