@@ -1,0 +1,51 @@
+name: Build iOS Simulator App (Atmos Weather)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "mobile_app/ios/**"
+      - ".github/workflows/build-ios-sim.yml"
+  workflow_dispatch:
+
+jobs:
+  build-ios-sim:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare web assets for iOS bundle
+        run: |
+          rm -rf mobile_app/ios/www
+          cp -R mobile_app/android/app/src/main/assets/www mobile_app/ios/www
+
+      - name: Install XcodeGen & generate project
+        working-directory: mobile_app/ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build Atmos.app for iOS Simulator
+        working-directory: mobile_app/ios
+        run: |
+          xcodebuild \
+            -project Atmos.xcodeproj \
+            -scheme Atmos \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package Atmos-iOS-Simulator.zip
+        working-directory: mobile_app/ios/build/Build/Products/Debug-iphonesimulator
+        run: |
+          zip -r -y "${{ github.workspace }}/Atmos-iOS-Simulator.zip" Atmos.app
+
+      - name: Upload Atmos-iOS-Simulator.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: Atmos-iOS-Simulator
+          path: Atmos-iOS-Simulator.zip
