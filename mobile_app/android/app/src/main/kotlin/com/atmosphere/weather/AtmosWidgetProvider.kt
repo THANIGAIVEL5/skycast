@@ -43,6 +43,19 @@ object AtmosWidgetUpdater {
     const val ACTION_REFRESH = "com.atmosphere.weather.ACTION_REFRESH_WIDGET"
     private val executor = Executors.newSingleThreadExecutor()
 
+    fun refreshAll(context: Context) {
+        val providers = arrayOf(
+            AtmosPillWidgetProvider::class.java,
+            AtmosWidgetProvider::class.java,
+            AtmosStripWidgetProvider::class.java,
+            AtmosCardWidgetProvider::class.java
+        )
+        for (cls in providers) {
+            val intent = Intent(context, cls).apply { action = ACTION_REFRESH }
+            context.sendBroadcast(intent)
+        }
+    }
+
     fun update(
         context: Context,
         appWidgetManager: AppWidgetManager,

@@ -50,6 +50,10 @@ struct AtmosDashboardView: View {
         .task {
             await vm.refresh()
         }
+        .onOpenURL { _ in
+            let stored = AtmosSharedStore.loadSelectedCity()
+            vm.selectCity(stored)
+        }
         .sheet(isPresented: $showSearch) {
             citySearchSheet
         }

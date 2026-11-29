@@ -1,5 +1,6 @@
 import SwiftUI
 import WidgetKit
+import AppIntents
 
 struct AtmosWeatherEntry: TimelineEntry {
     let date: Date
@@ -41,11 +42,37 @@ struct AtmosWidgetPreviewBody: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(entry.data.cityName)
-                    .font(.caption.bold())
-                    .foregroundStyle(.white.opacity(0.92))
-                    .lineLimit(1)
+                if style == .small {
+                    Text(entry.data.cityName)
+                        .font(.caption.bold())
+                        .foregroundStyle(.white.opacity(0.92))
+                        .lineLimit(1)
+                } else {
+                    Button(intent: CycleAtmosCityIntent()) {
+                        HStack(spacing: 4) {
+                            Text(entry.data.cityName)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 8, weight: .bold))
+                                .opacity(0.75)
+                        }
+                        .font(.caption.bold())
+                        .foregroundStyle(.white.opacity(0.95))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color.white.opacity(0.14), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
                 Spacer()
+                if style != .small {
+                    Button(intent: RefreshAtmosWidgetIntent()) {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.caption2.bold())
+                            .foregroundStyle(.white.opacity(0.8))
+                            .padding(4)
+                    }
+                    .buttonStyle(.plain)
+                }
                 Image(systemName: entry.data.sfSymbolName)
                     .symbolRenderingMode(.multicolor)
                     .font(.subheadline)

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Bundle
 import android.webkit.GeolocationPermissions
+import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -65,6 +66,8 @@ class MainActivity : AppCompatActivity() {
         val assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
+
+        webView.addJavascriptInterface(AtmosWidgetBridge(this), "AtmosAndroid")
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(
@@ -137,8 +140,26 @@ class MainActivity : AppCompatActivity() {
         webView.saveState(outState)
     }
 
+    override fun onStop() {
+        super.onStop()
+        AtmosWidgetUpdater.refreshAll(this)
+    }
+
     override fun onDestroy() {
         webView.destroy()
         super.onDestroy()
+    }
+}
+
+private class AtmosWidgetBridge(private val activity: MainActivity) {
+    @JavascriptInterface
+    fun syncCity(city: String, lat: String, lon: String) {
+        val prefs = activity.getSharedPreferences("atmos_widget", android.content.Context.MODE_PRIVATE)
+        prefs.edit()
+            .putString("city", city)
+            .putString("lat", lat)
+            .putString("lon", lon)
+            .apply()
+        AtmosWidgetUpdater.refreshAll(activity)
     }
 }

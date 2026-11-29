@@ -23,6 +23,10 @@ targets:
         NSLocationWhenInUseUsageDescription: Atmos uses your location to show live local weather and air quality.
         UIStatusBarStyle: UIStatusBarStyleLightContent
         UILaunchScreen: {}
+        CFBundleURLTypes:
+          - CFBundleURLName: com.atmosphere.weather
+            CFBundleURLSchemes:
+              - atmos
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.atmosphere.weather

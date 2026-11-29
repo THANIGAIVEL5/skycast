@@ -82,6 +82,7 @@ struct AtmosWidgetEntryView: View {
                     .containerBackground(for: .widget) { widgetGradient }
             }
         }
+        .widgetURL(URL(string: "atmos://city?lat=\(entry.data.latitude)&lon=\(entry.data.longitude)"))
     }
 
     private var widgetGradient: some View {
