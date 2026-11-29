@@ -33,14 +33,17 @@ jobs:
             -project Atmos.xcodeproj \
             -scheme Atmos \
             -sdk iphonesimulator \
-            -configuration Debug \
+            -configuration Release \
             -derivedDataPath build \
+            ONLY_ACTIVE_ARCH=NO \
+            ARCHS="x86_64 arm64" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             build
+          lipo -info build/Build/Products/Release-iphonesimulator/Atmos.app/Atmos
 
       - name: Package Atmos-iOS-Simulator.zip
-        working-directory: mobile_app/ios/build/Build/Products/Debug-iphonesimulator
+        working-directory: mobile_app/ios/build/Build/Products/Release-iphonesimulator
         run: |
           zip -r -y "${{ github.workspace }}/Atmos-iOS-Simulator.zip" Atmos.app
 
