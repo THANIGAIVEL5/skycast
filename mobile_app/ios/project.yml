@@ -11,6 +11,7 @@ targets:
       - path: AtmosphereApp.swift
       - path: AtmosAppViewModel.swift
       - path: AtmosDashboardView.swift
+      - path: AtmosSettingsView.swift
       - path: WeatherWebView.swift
       - path: Shared
       - path: Assets.xcassets

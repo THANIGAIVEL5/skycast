@@ -2,10 +2,11 @@ import Foundation
 import CoreLocation
 import WidgetKit
 import SwiftUI
-import Combine
 
 @MainActor
 final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDelegate {
+
+    // MARK: - Weather state
     @Published var weather: AtmosWeatherData
     @Published var savedCities: [SavedCity]
     @Published var selectedCity: SavedCity
@@ -16,31 +17,36 @@ final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDele
     @Published var isSearching = false
     @Published var errorMessage: String?
 
-    // MARK: - Settings
+    // MARK: - Settings state
     @Published var accentTheme: AtmosTheme {
-        didSet { AtmosSharedStore.accentTheme = accentTheme.rawValue }
+        didSet { AtmosSharedStore.accentThemeRaw = accentTheme.rawValue }
     }
     @Published var appearanceMode: AppearanceMode {
-        didSet { AtmosSharedStore.appearanceMode = appearanceMode.rawValue }
+        didSet { AtmosSharedStore.appearanceModeRaw = appearanceMode.rawValue }
     }
 
     var appColorScheme: ColorScheme? { appearanceMode.colorScheme }
 
+    // MARK: - Private
     private let locationManager = CLLocationManager()
     private var searchTask: Task<Void, Never>?
 
+    // MARK: - Init
+
     override init() {
         let initialCity = AtmosSharedStore.loadSelectedCity()
-        self.selectedCity = initialCity
-        self.savedCities = AtmosSharedStore.loadCities()
-        self.useFahrenheit = AtmosSharedStore.useFahrenheit
-        self.weather = AtmosSharedStore.loadWeather() ?? .sample
-        self.accentTheme = AtmosTheme(rawValue: AtmosSharedStore.accentTheme) ?? .midnight
-        self.appearanceMode = AppearanceMode(rawValue: AtmosSharedStore.appearanceMode) ?? .system
+        self.selectedCity   = initialCity
+        self.savedCities    = AtmosSharedStore.loadCities()
+        self.useFahrenheit  = AtmosSharedStore.useFahrenheit
+        self.weather        = AtmosSharedStore.loadWeather() ?? .sample
+        self.accentTheme    = AtmosTheme(rawValue: AtmosSharedStore.accentThemeRaw)    ?? .midnight
+        self.appearanceMode = AppearanceMode(rawValue: AtmosSharedStore.appearanceModeRaw) ?? .system
         super.init()
-        self.locationManager.delegate = self
-        self.locationManager.desiredAccuracy = kCLLocationAccuracyKilometer
+        locationManager.delegate = self
+        locationManager.desiredAccuracy = kCLLocationAccuracyKilometer
     }
+
+    // MARK: - Weather actions
 
     func refresh() async {
         isLoading = true
@@ -71,9 +77,7 @@ final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDele
         guard savedCities.count > 1 else { return }
         savedCities.removeAll { $0 == city }
         AtmosSharedStore.saveCities(savedCities)
-        if selectedCity == city, let next = savedCities.first {
-            selectCity(next)
-        }
+        if selectedCity == city, let next = savedCities.first { selectCity(next) }
     }
 
     func toggleUnit() {
@@ -82,9 +86,10 @@ final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDele
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    // MARK: - Location
+
     func requestGPSLocation() {
-        let status = locationManager.authorizationStatus
-        switch status {
+        switch locationManager.authorizationStatus {
         case .notDetermined:
             locationManager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
@@ -94,14 +99,13 @@ final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDele
         }
     }
 
+    // MARK: - Search
+
     func updateSearchQuery(_ query: String) {
         searchQuery = query
         searchTask?.cancel()
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard trimmed.count >= 2 else {
-            searchResults = []
-            return
-        }
+        guard trimmed.count >= 2 else { searchResults = []; return }
         searchTask = Task {
             try? await Task.sleep(nanoseconds: 280_000_000)
             guard !Task.isCancelled else { return }
@@ -111,9 +115,12 @@ final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDele
         }
     }
 
+    // MARK: - CLLocationManagerDelegate
+
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         Task { @MainActor in
-            if manager.authorizationStatus == .authorizedWhenInUse || manager.authorizationStatus == .authorizedAlways {
+            if manager.authorizationStatus == .authorizedWhenInUse ||
+               manager.authorizationStatus == .authorizedAlways {
                 manager.requestLocation()
             }
         }
@@ -124,21 +131,15 @@ final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDele
         Task { @MainActor in
             let geocoder = CLGeocoder()
             let placemarks = try? await geocoder.reverseGeocodeLocation(loc)
-            let name = placemarks?.first?.locality ?? placemarks?.first?.administrativeArea ?? "My Location"
+            let name    = placemarks?.first?.locality ?? placemarks?.first?.administrativeArea ?? "My Location"
             let country = placemarks?.first?.country ?? ""
-            let gpsCity = SavedCity(
-                name: name,
-                country: country,
-                latitude: loc.coordinate.latitude,
-                longitude: loc.coordinate.longitude
-            )
-            selectCity(gpsCity)
+            selectCity(SavedCity(name: name, country: country,
+                                 latitude: loc.coordinate.latitude,
+                                 longitude: loc.coordinate.longitude))
         }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        Task { @MainActor in
-            errorMessage = "Unable to read GPS location."
-        }
+        Task { @MainActor in errorMessage = "Unable to read GPS location." }
     }
 }
