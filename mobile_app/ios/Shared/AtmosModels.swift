@@ -118,6 +118,19 @@ enum AtmosTheme: String, CaseIterable, Codable {
     case rose     = "Rose"
 
     var gradientColors: [Color] {
+        gradientColors(for: .dark)
+    }
+
+    func gradientColors(for scheme: ColorScheme) -> [Color] {
+        if scheme == .light {
+            switch self {
+            case .midnight: return [Color(red: 0.76, green: 0.85, blue: 0.98), Color(red: 0.91, green: 0.94, blue: 1.00)]
+            case .ocean:    return [Color(red: 0.68, green: 0.89, blue: 0.98), Color(red: 0.88, green: 0.97, blue: 1.00)]
+            case .aurora:   return [Color(red: 0.72, green: 0.94, blue: 0.88), Color(red: 0.88, green: 0.93, blue: 0.99)]
+            case .desert:   return [Color(red: 0.98, green: 0.86, blue: 0.74), Color(red: 1.00, green: 0.95, blue: 0.89)]
+            case .rose:     return [Color(red: 0.98, green: 0.82, blue: 0.88), Color(red: 1.00, green: 0.93, blue: 0.96)]
+            }
+        }
         switch self {
         case .midnight: return [Color(red: 0.08, green: 0.11, blue: 0.22), Color(red: 0.03, green: 0.05, blue: 0.12)]
         case .ocean:    return [Color(red: 0.04, green: 0.22, blue: 0.40), Color(red: 0.01, green: 0.09, blue: 0.20)]
@@ -128,6 +141,19 @@ enum AtmosTheme: String, CaseIterable, Codable {
     }
 
     var accentColor: Color {
+        accentColor(for: .dark)
+    }
+
+    func accentColor(for scheme: ColorScheme) -> Color {
+        if scheme == .light {
+            switch self {
+            case .midnight: return Color(red: 0.16, green: 0.42, blue: 0.85)
+            case .ocean:    return Color(red: 0.04, green: 0.52, blue: 0.76)
+            case .aurora:   return Color(red: 0.05, green: 0.58, blue: 0.44)
+            case .desert:   return Color(red: 0.80, green: 0.40, blue: 0.06)
+            case .rose:     return Color(red: 0.82, green: 0.18, blue: 0.44)
+            }
+        }
         switch self {
         case .midnight: return Color(red: 0.49, green: 0.74, blue: 1.0)
         case .ocean:    return Color(red: 0.30, green: 0.85, blue: 0.95)
