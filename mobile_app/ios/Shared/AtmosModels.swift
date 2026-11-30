@@ -121,10 +121,12 @@ struct AtmosWeatherData: Codable, Equatable {
 
 enum AtmosSharedStore {
     static let appGroupId = "group.com.atmosphere.weather"
-    private static let weatherKey = "atmos_cached_weather_v1"
-    private static let cityKey = "atmos_selected_city_v1"
-    private static let citiesKey = "atmos_saved_cities_v1"
-    private static let unitKey = "atmos_use_fahrenheit_v1"
+    private static let weatherKey  = "atmos_cached_weather_v1"
+    private static let cityKey     = "atmos_selected_city_v1"
+    private static let citiesKey   = "atmos_saved_cities_v1"
+    private static let unitKey     = "atmos_use_fahrenheit_v1"
+    private static let themeKey    = "atmos_accent_theme_v1"
+    private static let appearKey   = "atmos_appearance_mode_v1"
 
     private static var defaults: UserDefaults {
         UserDefaults(suiteName: appGroupId) ?? .standard
@@ -133,6 +135,16 @@ enum AtmosSharedStore {
     static var useFahrenheit: Bool {
         get { defaults.bool(forKey: unitKey) }
         set { defaults.set(newValue, forKey: unitKey) }
+    }
+
+    static var accentTheme: String {
+        get { defaults.string(forKey: themeKey) ?? "Midnight" }
+        set { defaults.set(newValue, forKey: themeKey) }
+    }
+
+    static var appearanceMode: String {
+        get { defaults.string(forKey: appearKey) ?? "system" }
+        set { defaults.set(newValue, forKey: appearKey) }
     }
 
     static func saveSelectedCity(_ city: SavedCity) {

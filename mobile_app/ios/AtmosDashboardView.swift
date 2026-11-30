@@ -2,19 +2,20 @@ import SwiftUI
 import WidgetKit
 
 struct AtmosDashboardView: View {
-    @StateObject private var vm = AtmosAppViewModel()
+    @ObservedObject var vm: AtmosAppViewModel
     @State private var selectedTab: AtmosTab = .dashboard
-    @State private var showSearch = false
+    @State private var showSearch   = false
+    @State private var showSettings = false
 
     enum AtmosTab: String, CaseIterable {
         case dashboard = "Dashboard"
-        case orb3D = "3D Orb"
-        case widgets = "Widgets"
+        case orb3D     = "3D Orb"
+        case widgets   = "Widgets"
     }
 
     var body: some View {
         ZStack {
-            AtmosBackdropView(category: vm.weather.category)
+            AtmosBackdropView(category: vm.weather.category, theme: vm.accentTheme)
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -47,20 +48,22 @@ struct AtmosDashboardView: View {
                 }
             }
         }
-        .task {
-            await vm.refresh()
-        }
+        .task { await vm.refresh() }
         .onOpenURL { _ in
             let stored = AtmosSharedStore.loadSelectedCity()
             vm.selectCity(stored)
         }
-        .sheet(isPresented: $showSearch) {
-            citySearchSheet
+        .sheet(isPresented: $showSearch) { citySearchSheet }
+        .sheet(isPresented: $showSettings) {
+            AtmosSettingsView(vm: vm)
         }
     }
 
+    // MARK: - Header Bar
+
     private var headerBar: some View {
         VStack(spacing: 10) {
+            // City pills row
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(vm.savedCities) { city in
@@ -80,23 +83,23 @@ struct AtmosDashboardView: View {
                         }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 7)
-                        .background(isSelected ? Color.white.opacity(0.22) : Color.white.opacity(0.08))
+                        .background(isSelected ? vm.accentTheme.accentColor.opacity(0.22) : Color.white.opacity(0.08))
                         .foregroundStyle(.white)
                         .clipShape(Capsule())
                         .overlay(
-                            Capsule().stroke(Color.white.opacity(isSelected ? 0.35 : 0.12), lineWidth: 1)
+                            Capsule().stroke(
+                                isSelected ? vm.accentTheme.accentColor.opacity(0.5) : Color.white.opacity(0.12),
+                                lineWidth: 1
+                            )
                         )
-                        .onTapGesture {
-                            vm.selectCity(city)
-                        }
+                        .onTapGesture { vm.selectCity(city) }
                     }
                 }
             }
 
+            // Action buttons row
             HStack(spacing: 10) {
-                Button {
-                    showSearch = true
-                } label: {
+                Button { showSearch = true } label: {
                     Label("Search", systemImage: "magnifyingglass")
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 12)
@@ -104,18 +107,14 @@ struct AtmosDashboardView: View {
                         .background(.ultraThinMaterial, in: Capsule())
                 }
 
-                Button {
-                    vm.requestGPSLocation()
-                } label: {
+                Button { vm.requestGPSLocation() } label: {
                     Image(systemName: "location.fill")
                         .font(.caption.bold())
                         .padding(9)
                         .background(.ultraThinMaterial, in: Circle())
                 }
 
-                Button {
-                    vm.toggleUnit()
-                } label: {
+                Button { vm.toggleUnit() } label: {
                     Text(vm.useFahrenheit ? "°F" : "°C")
                         .font(.caption.bold())
                         .padding(.horizontal, 12)
@@ -126,22 +125,29 @@ struct AtmosDashboardView: View {
                 Spacer()
 
                 if vm.isLoading {
-                    ProgressView()
-                        .tint(.white)
+                    ProgressView().tint(.white)
                 } else {
-                    Button {
-                        Task { await vm.refresh() }
-                    } label: {
+                    Button { Task { await vm.refresh() } } label: {
                         Image(systemName: "arrow.clockwise")
                             .font(.caption.bold())
                             .padding(9)
                             .background(.ultraThinMaterial, in: Circle())
                     }
                 }
+
+                // Settings gear ⚙️
+                Button { showSettings = true } label: {
+                    Image(systemName: "gearshape.fill")
+                        .font(.caption.bold())
+                        .padding(9)
+                        .background(.ultraThinMaterial, in: Circle())
+                }
             }
             .foregroundStyle(.white)
         }
     }
+
+    // MARK: - Dashboard Scroll
 
     private var dashboardScroll: some View {
         ScrollView(showsIndicators: false) {
@@ -154,16 +160,17 @@ struct AtmosDashboardView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
-        .refreshable {
-            await vm.refresh()
-        }
+        .refreshable { await vm.refresh() }
     }
 
+    // MARK: - Hero Card
+
     private var heroCard: some View {
-        let w = vm.weather
-        let temp = w.formattedTemp(w.tempC, useFahrenheit: vm.useFahrenheit)
-        let high = w.formattedTemp(w.highC, useFahrenheit: vm.useFahrenheit)
-        let low = w.formattedTemp(w.lowC, useFahrenheit: vm.useFahrenheit)
+        let w     = vm.weather
+        let temp  = w.formattedTemp(w.tempC,      useFahrenheit: vm.useFahrenheit)
+        let high  = w.formattedTemp(w.highC,      useFahrenheit: vm.useFahrenheit)
+        let low   = w.formattedTemp(w.lowC,       useFahrenheit: vm.useFahrenheit)
+        let glow  = categoryGlowColor(w.category)
 
         return HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
@@ -192,7 +199,7 @@ struct AtmosDashboardView: View {
             Spacer()
 
             TimelineView(.periodic(from: .now, by: 0.55)) { context in
-                let step = Int(context.date.timeIntervalSince1970 / 0.55) % 3
+                let step  = Int(context.date.timeIntervalSince1970 / 0.55) % 3
                 let asset = AtmosWeatherAPI.charAssetName(category: w.category, frameIndex: step)
                 Image(asset)
                     .resizable()
@@ -203,11 +210,27 @@ struct AtmosDashboardView: View {
         }
         .padding(18)
         .background(.ultraThinMaterial.opacity(0.85), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        // Glow border matching weather category
         .overlay(
             RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .stroke(Color.white.opacity(0.18), lineWidth: 1)
+                .stroke(glow.opacity(0.55), lineWidth: 1.5)
         )
+        .shadow(color: glow.opacity(0.25), radius: 18, x: 0, y: 6)
     }
+
+    private func categoryGlowColor(_ category: String) -> Color {
+        switch category {
+        case "sunny":          return Color(red: 1.0,  green: 0.85, blue: 0.30)
+        case "rainy":          return Color(red: 0.40, green: 0.70, blue: 1.0)
+        case "stormy":         return Color(red: 0.60, green: 0.40, blue: 1.0)
+        case "snowy":          return Color(red: 0.80, green: 0.95, blue: 1.0)
+        case "cloudy":         return Color(red: 0.70, green: 0.75, blue: 0.85)
+        case "night":          return Color(red: 0.55, green: 0.55, blue: 0.90)
+        default:               return vm.accentTheme.accentColor
+        }
+    }
+
+    // MARK: - Hourly Card
 
     private var hourlyCard: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -244,18 +267,39 @@ struct AtmosDashboardView: View {
         )
     }
 
+    // MARK: - Bento Metrics
+
     private var bentoMetrics: some View {
-        let w = vm.weather
-        let feels = w.formattedTemp(w.feelsLikeC, useFahrenheit: vm.useFahrenheit)
+        let w      = vm.weather
+        let feels  = w.formattedTemp(w.feelsLikeC, useFahrenheit: vm.useFahrenheit)
+        let aqi    = w.airQuality?.usAqi ?? 0
+        let aqiColor = aqiAccentColor(aqi)
         return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-            metricTile(title: "AIR QUALITY", value: "\(w.airQuality?.usAqi ?? 0)", sub: w.airQuality?.label ?? "Good", icon: "aqi.medium")
-            metricTile(title: "FEELS LIKE", value: "\(feels)°", sub: "Humidity \(w.humidity)%", icon: "thermometer.medium")
-            metricTile(title: "WIND", value: "\(Int(w.windKmh.rounded())) km/h", sub: "UV Index \(String(format: "%.1f", w.uvIndex))", icon: "wind")
-            metricTile(title: "SUNSET", value: w.sunset, sub: "Sunrise \(w.sunrise)", icon: "sunset.fill")
+            // AQI tile with coloured indicator
+            metricTile(
+                title: "AIR QUALITY",
+                value: "\(aqi)",
+                sub: w.airQuality?.label ?? "Good",
+                icon: "aqi.medium",
+                accent: aqiColor
+            )
+            metricTile(title: "FEELS LIKE", value: "\(feels)°",  sub: "Humidity \(w.humidity)%",           icon: "thermometer.medium",   accent: vm.accentTheme.accentColor)
+            metricTile(title: "WIND",        value: "\(Int(w.windKmh.rounded())) km/h", sub: "UV Index \(String(format: "%.1f", w.uvIndex))", icon: "wind", accent: vm.accentTheme.accentColor)
+            metricTile(title: "SUNSET",      value: w.sunset,    sub: "Sunrise \(w.sunrise)",              icon: "sunset.fill",           accent: Color(red: 1.0, green: 0.68, blue: 0.25))
         }
     }
 
-    private func metricTile(title: String, value: String, sub: String, icon: String) -> some View {
+    private func aqiAccentColor(_ aqi: Int) -> Color {
+        switch aqi {
+        case 0...50:   return Color(red: 0.30, green: 0.90, blue: 0.45)
+        case 51...100: return Color(red: 0.98, green: 0.80, blue: 0.20)
+        case 101...150: return Color(red: 1.00, green: 0.55, blue: 0.15)
+        case 151...200: return Color(red: 0.95, green: 0.25, blue: 0.25)
+        default:        return Color(red: 0.70, green: 0.10, blue: 0.35)
+        }
+    }
+
+    private func metricTile(title: String, value: String, sub: String, icon: String, accent: Color) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(title, systemImage: icon)
                 .font(.caption2.bold())
@@ -272,9 +316,11 @@ struct AtmosDashboardView: View {
         .background(.ultraThinMaterial.opacity(0.8), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Color.white.opacity(0.14), lineWidth: 1)
+                .stroke(accent.opacity(0.30), lineWidth: 1)
         )
     }
+
+    // MARK: - Daily Card
 
     private var dailyCard: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -304,7 +350,7 @@ struct AtmosDashboardView: View {
 
                     Spacer()
 
-                    Text("\(vm.weather.formattedTemp(day.lowC, useFahrenheit: vm.useFahrenheit))°")
+                    Text("\(vm.weather.formattedTemp(day.lowC,  useFahrenheit: vm.useFahrenheit))°")
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.65))
                         .frame(width: 34, alignment: .trailing)
@@ -325,44 +371,73 @@ struct AtmosDashboardView: View {
         )
     }
 
+    // MARK: - Widget Preview (fixed "Couldn't add widget" issue — renders our own views)
+
     private var widgetPreviewScroll: some View {
         ScrollView(showsIndicators: false) {
-            VStack(spacing: 16) {
-                Text("WidgetKit Live Previews")
-                    .font(.headline)
-                    .foregroundStyle(.white)
+            VStack(spacing: 20) {
+                VStack(spacing: 4) {
+                    Text("WidgetKit Previews")
+                        .font(.headline.bold())
+                        .foregroundStyle(.white)
+                    Text("Live previews of your home-screen widgets")
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.55))
+                }
+                .padding(.top, 4)
 
                 TimelineView(.periodic(from: .now, by: 0.7)) { context in
                     let frame = Int(context.date.timeIntervalSince1970 / 0.7) % 3
-                    let entry = AtmosWeatherEntry(date: context.date, frameIndex: frame, data: vm.weather, useFahrenheit: vm.useFahrenheit)
-
-                    VStack(spacing: 14) {
-                        widgetPreviewCard(title: "Small (2×2)", width: 170, height: 170) {
+                    let entry = AtmosWeatherEntry(
+                        date: context.date,
+                        frameIndex: frame,
+                        data: vm.weather,
+                        useFahrenheit: vm.useFahrenheit
+                    )
+                    VStack(spacing: 18) {
+                        widgetPreviewCard(title: "Small  2×2", width: 158, height: 158) {
                             AtmosWidgetPreviewBody(entry: entry, style: .small)
                         }
-                        widgetPreviewCard(title: "Medium (4×2)", width: 336, height: 162) {
+                        widgetPreviewCard(title: "Medium  4×2", width: 338, height: 158) {
                             AtmosWidgetPreviewBody(entry: entry, style: .medium)
                         }
-                        widgetPreviewCard(title: "Large (4×4)", width: 336, height: 320) {
+                        widgetPreviewCard(title: "Large  4×4", width: 338, height: 322) {
                             AtmosWidgetPreviewBody(entry: entry, style: .large)
                         }
                     }
                 }
+
+                // Info banner
+                HStack(spacing: 10) {
+                    Image(systemName: "info.circle.fill")
+                        .foregroundStyle(vm.accentTheme.accentColor)
+                    Text("Add Atmos widgets from your iPhone Home Screen → long-press → Widgets → Atmos.")
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(14)
+                .background(.ultraThinMaterial.opacity(0.6), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .padding(.horizontal, 4)
             }
-            .padding(16)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 32)
         }
     }
 
     private func widgetPreviewCard<Content: View>(title: String, width: CGFloat, height: CGFloat, @ViewBuilder content: () -> Content) -> some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 8) {
             Text(title)
                 .font(.caption.bold())
-                .foregroundStyle(.white.opacity(0.75))
+                .foregroundStyle(.white.opacity(0.6))
+                .textCase(.uppercase)
+                .tracking(0.6)
+
             content()
                 .frame(width: width, height: height)
                 .background(
                     LinearGradient(
-                        colors: [Color(red: 0.17, green: 0.21, blue: 0.28), Color(red: 0.04, green: 0.07, blue: 0.12)],
+                        colors: vm.accentTheme.gradientColors,
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
@@ -370,10 +445,13 @@ struct AtmosDashboardView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .stroke(Color.white.opacity(0.18), lineWidth: 1)
+                        .stroke(vm.accentTheme.accentColor.opacity(0.35), lineWidth: 1.5)
                 )
+                .shadow(color: vm.accentTheme.accentColor.opacity(0.15), radius: 20, y: 8)
         }
     }
+
+    // MARK: - City Search Sheet
 
     private var citySearchSheet: some View {
         NavigationStack {
@@ -395,10 +473,13 @@ struct AtmosDashboardView: View {
                 }
             }
             .navigationTitle("Add City")
-            .searchable(text: Binding(
-                get: { vm.searchQuery },
-                set: { vm.updateSearchQuery($0) }
-            ), prompt: "Search city name")
+            .searchable(
+                text: Binding(
+                    get: { vm.searchQuery },
+                    set: { vm.updateSearchQuery($0) }
+                ),
+                prompt: "Search city name"
+            )
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") { showSearch = false }
@@ -408,19 +489,26 @@ struct AtmosDashboardView: View {
     }
 }
 
+// MARK: - Animated Backdrop (theme-aware)
+
 private struct AtmosBackdropView: View {
     let category: String
+    let theme: AtmosTheme
 
     private var colors: [Color] {
+        // Blend weather category tint with the user's chosen theme base
         switch category {
         case "sunny":
-            return [Color(red: 0.16, green: 0.34, blue: 0.56), Color(red: 0.07, green: 0.13, blue: 0.24)]
+            return [Color(red: 0.16, green: 0.34, blue: 0.56).blended(with: theme.gradientColors[0], ratio: 0.45),
+                    Color(red: 0.07, green: 0.13, blue: 0.24).blended(with: theme.gradientColors[1], ratio: 0.45)]
         case "rainy", "stormy":
-            return [Color(red: 0.10, green: 0.14, blue: 0.22), Color(red: 0.03, green: 0.05, blue: 0.09)]
+            return [Color(red: 0.10, green: 0.14, blue: 0.22).blended(with: theme.gradientColors[0], ratio: 0.30),
+                    Color(red: 0.03, green: 0.05, blue: 0.09).blended(with: theme.gradientColors[1], ratio: 0.30)]
         case "snowy":
-            return [Color(red: 0.18, green: 0.28, blue: 0.42), Color(red: 0.07, green: 0.11, blue: 0.18)]
+            return [Color(red: 0.18, green: 0.28, blue: 0.42).blended(with: theme.gradientColors[0], ratio: 0.35),
+                    Color(red: 0.07, green: 0.11, blue: 0.18).blended(with: theme.gradientColors[1], ratio: 0.35)]
         default:
-            return [Color(red: 0.08, green: 0.11, blue: 0.20), Color(red: 0.03, green: 0.05, blue: 0.10)]
+            return theme.gradientColors
         }
     }
 
@@ -443,5 +531,21 @@ private struct AtmosBackdropView: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Color blending helper
+
+private extension Color {
+    func blended(with other: Color, ratio: Double) -> Color {
+        let r = min(max(ratio, 0), 1)
+        guard let c1 = UIColor(self).cgColor.components,
+              let c2 = UIColor(other).cgColor.components else { return self }
+        func ch(_ a: [CGFloat], _ b: [CGFloat], _ i: Int) -> Double {
+            let ai = i < a.count ? Double(a[i]) : 0
+            let bi = i < b.count ? Double(b[i]) : 0
+            return ai * (1 - r) + bi * r
+        }
+        return Color(red: ch(c1, c2, 0), green: ch(c1, c2, 1), blue: ch(c1, c2, 2))
     }
 }

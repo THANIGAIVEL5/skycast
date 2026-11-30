@@ -1,6 +1,7 @@
 import Foundation
 import CoreLocation
 import WidgetKit
+import SwiftUI
 import Combine
 
 @MainActor
@@ -15,6 +16,16 @@ final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDele
     @Published var isSearching = false
     @Published var errorMessage: String?
 
+    // MARK: - Settings
+    @Published var accentTheme: AtmosTheme {
+        didSet { AtmosSharedStore.accentTheme = accentTheme.rawValue }
+    }
+    @Published var appearanceMode: AppearanceMode {
+        didSet { AtmosSharedStore.appearanceMode = appearanceMode.rawValue }
+    }
+
+    var appColorScheme: ColorScheme? { appearanceMode.colorScheme }
+
     private let locationManager = CLLocationManager()
     private var searchTask: Task<Void, Never>?
 
@@ -24,6 +35,8 @@ final class AtmosAppViewModel: NSObject, ObservableObject, CLLocationManagerDele
         self.savedCities = AtmosSharedStore.loadCities()
         self.useFahrenheit = AtmosSharedStore.useFahrenheit
         self.weather = AtmosSharedStore.loadWeather() ?? .sample
+        self.accentTheme = AtmosTheme(rawValue: AtmosSharedStore.accentTheme) ?? .midnight
+        self.appearanceMode = AppearanceMode(rawValue: AtmosSharedStore.appearanceMode) ?? .system
         super.init()
         self.locationManager.delegate = self
         self.locationManager.desiredAccuracy = kCLLocationAccuracyKilometer
