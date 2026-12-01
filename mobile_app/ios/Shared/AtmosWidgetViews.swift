@@ -39,6 +39,12 @@ struct AtmosWidgetPreviewBody: View {
         AtmosWeatherAPI.charAssetName(category: entry.data.category, frameIndex: entry.frameIndex)
     }
 
+    private var updatedTimeText: String {
+        let f = DateFormatter()
+        f.timeStyle = .short
+        return f.string(from: entry.data.updatedAt)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
@@ -102,21 +108,35 @@ struct AtmosWidgetPreviewBody: View {
             }
 
             if style == .small {
-                Text("H:\(high)° / L:\(low)° • \(entry.data.humidity)%")
-                    .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.72))
-                    .lineLimit(1)
+                HStack(spacing: 8) {
+                    Text("High \(high)°")
+                    Text("Low \(low)°")
+                    Spacer(minLength: 2)
+                    Text("\(entry.data.humidity)%")
+                }
+                .font(.caption2.weight(.medium))
+                .monospacedDigit()
+                .foregroundStyle(.white.opacity(0.76))
+                .lineLimit(1)
             }
 
             if style == .medium || style == .large {
                 if style == .large {
-                    Text("Humidity \(entry.data.humidity)%  •  Wind \(Int(entry.data.windKmh.rounded())) km/h  •  Feels \(feels)°")
-                        .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.86))
-                        .padding(8)
-                        .frame(maxWidth: .infinity)
-                        .background(Color.white.opacity(0.12))
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    HStack(spacing: 10) {
+                        Label("\(entry.data.humidity)%", systemImage: "humidity.fill")
+                        Spacer(minLength: 4)
+                        Label("\(Int(entry.data.windKmh.rounded())) km/h", systemImage: "wind")
+                        Spacer(minLength: 4)
+                        Text("Feels \(feels)°")
+                    }
+                    .font(.caption2.weight(.medium))
+                    .monospacedDigit()
+                    .foregroundStyle(.white.opacity(0.88))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.white.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
 
                 HStack(spacing: 6) {
@@ -124,9 +144,10 @@ struct AtmosWidgetPreviewBody: View {
                         VStack(spacing: 2) {
                             Text(item.label)
                                 .font(.caption2)
-                                .foregroundStyle(.white.opacity(0.7))
+                                .foregroundStyle(.white.opacity(0.72))
                             Text("\(entry.data.formattedTemp(item.tempC, useFahrenheit: entry.useFahrenheit))°")
                                 .font(.caption.bold())
+                                .monospacedDigit()
                                 .foregroundStyle(.white)
                         }
                         .frame(maxWidth: .infinity)
@@ -135,6 +156,15 @@ struct AtmosWidgetPreviewBody: View {
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                 }
+
+                HStack(spacing: 6) {
+                    Image(systemName: "arrow.triangle.2.circlepath")
+                        .font(.system(size: 9, weight: .semibold))
+                    Text("Updated \(updatedTimeText)  ·  Auto 30m")
+                        .lineLimit(1)
+                }
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(.white.opacity(0.62))
             }
         }
         .padding(14)

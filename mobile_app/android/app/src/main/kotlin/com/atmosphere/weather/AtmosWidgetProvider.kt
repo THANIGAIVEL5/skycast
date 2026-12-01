@@ -10,6 +10,9 @@ import android.widget.RemoteViews
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.util.concurrent.Executors
 
 open class BaseAtmosWidgetProvider(private val layoutResId: Int) : AppWidgetProvider() {
@@ -118,13 +121,14 @@ object AtmosWidgetUpdater {
                 views.setImageViewResource(R.id.widget_char_f2, f2)
                 views.setImageViewResource(R.id.widget_char_f3, f3)
 
+                val updatedTime = SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date())
                 if (layoutResId == R.layout.atmos_widget || layoutResId == R.layout.atmos_widget_card) {
-                    views.setTextViewText(R.id.widget_meta, "H:${hi}° / L:${lo}°  •  ${humidity}%")
+                    views.setTextViewText(R.id.widget_meta, "High ${hi}°   Low ${lo}°   ${humidity}%   ·   ${updatedTime}")
                 }
                 if (layoutResId == R.layout.atmos_widget_card) {
                     views.setTextViewText(
                         R.id.widget_details,
-                        "Humidity ${humidity}%   •   Wind ${wind} km/h   •   Feels ${feels}°"
+                        "Humidity ${humidity}%   Wind ${wind} km/h   Feels ${feels}°\nUpdated ${updatedTime}   ·   Auto 30m"
                     )
                 }
                 if (layoutResId == R.layout.atmos_widget_strip || layoutResId == R.layout.atmos_widget_card) {
