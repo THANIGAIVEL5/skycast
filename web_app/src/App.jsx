@@ -27,6 +27,7 @@ import {
   buildWeatherAlerts,
   mapWmoCondition,
 } from './utils/weatherUtils';
+import { applyPerfAttribute } from './utils/perfProfile';
 
 const CITIES_KEY = 'atmosphere_cities_v1';
 const UNIT_KEY = 'atmosphere_unit_v1';
@@ -81,6 +82,7 @@ export default function App() {
   const activeWeather = weatherByCity[activeCity?.id];
 
   useEffect(() => {
+    applyPerfAttribute();
     const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
     if (!mq) return undefined;
     const onChange = (e) => setSystemDark(e.matches);

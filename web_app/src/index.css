@@ -161,6 +161,12 @@ button:active,
   transition: border-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
 }
 
+[data-perf='low'] .glass-card {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
 .hero-stage {
   border-radius: var(--radius-hero);
   padding: 12px;

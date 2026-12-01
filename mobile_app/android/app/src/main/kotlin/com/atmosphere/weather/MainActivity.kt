@@ -2,10 +2,13 @@ package com.atmosphere.weather
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.ActivityManager
+import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.view.View
 import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
@@ -145,6 +148,18 @@ class MainActivity : AppCompatActivity() {
         webView.saveState(outState)
     }
 
+    override fun onResume() {
+        super.onResume()
+        webView.onResume()
+        webView.resumeTimers()
+    }
+
+    override fun onPause() {
+        webView.onPause()
+        webView.pauseTimers()
+        super.onPause()
+    }
+
     override fun onStop() {
         super.onStop()
         AtmosWidgetUpdater.refreshAll(this)
@@ -155,7 +170,14 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
+    fun isLowPowerDevice(): Boolean {
+        val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+        val am = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+        return (pm?.isPowerSaveMode == true) || (am?.isLowRamDevice == true)
+    }
+
     private fun enableHighRefreshRate() {
+        if (isLowPowerDevice()) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             @Suppress("DEPRECATION")
             val activeDisplay = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) display else windowManager.defaultDisplay
@@ -205,4 +227,7 @@ private class AtmosWidgetBridge(private val activity: MainActivity) {
             activity.applySystemBarAppearance(mode == "light")
         }
     }
+
+    @JavascriptInterface
+    fun isLowPowerDevice(): Boolean = activity.isLowPowerDevice()
 }
