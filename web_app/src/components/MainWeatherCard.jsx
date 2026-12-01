@@ -35,9 +35,9 @@ export default function MainWeatherCard({ city, weather, unit }) {
         borderColor: glowColor,
         boxShadow: `0 16px 40px -12px ${glowColor.replace(/[\d.]+\)$/, '0.24)')}`,
       }}
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Top location & timestamp strip */}
       <div
@@ -46,8 +46,8 @@ export default function MainWeatherCard({ city, weather, unit }) {
           flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '12px',
-          marginBottom: '24px',
+          gap: '10px',
+          marginBottom: '14px',
         }}
       >
         <div

@@ -29,18 +29,18 @@ struct AtmosDashboardView: View {
 
             VStack(spacing: 0) {
                 headerBar
-                    .padding(.horizontal, 16)
-                    .padding(.top, 8)
-                    .padding(.bottom, 10)
+                    .padding(.horizontal, 12)
+                    .padding(.top, 4)
+                    .padding(.bottom, 8)
 
-                Picker("View", selection: $selectedTab) {
+                Picker("View", selection: $selectedTab.animation(.spring(response: 0.24, dampingFraction: 0.84))) {
                     ForEach(AtmosTab.allCases, id: \.self) { tab in
                         Text(tab.rawValue).tag(tab)
                     }
                 }
                 .pickerStyle(.segmented)
-                .padding(.horizontal, 16)
-                .padding(.bottom, 10)
+                .padding(.horizontal, 12)
+                .padding(.bottom, 8)
 
                 if let error = vm.errorMessage {
                     HStack(spacing: 8) {
@@ -163,14 +163,15 @@ struct AtmosDashboardView: View {
 
     private var dashboardScroll: some View {
         ScrollView(showsIndicators: false) {
-            VStack(spacing: 14) {
+            VStack(spacing: 10) {
                 heroCard
                 hourlyCard
                 bentoMetrics
                 dailyCard
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 24)
+            .padding(.horizontal, 12)
+            .padding(.bottom, 16)
+            .animation(.spring(response: 0.24, dampingFraction: 0.84), value: vm.weather.cityName)
         }
         .refreshable { await vm.refresh() }
     }
@@ -208,13 +209,13 @@ struct AtmosDashboardView: View {
                     .shadow(color: .black.opacity(isDark ? 0.35 : 0.18), radius: 14, y: 8)
             }
         }
-        .padding(18)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .padding(14)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(glow.opacity(isDark ? 0.55 : 0.65), lineWidth: 1.5)
         )
-        .shadow(color: glow.opacity(isDark ? 0.25 : 0.18), radius: 18, x: 0, y: 6)
+        .shadow(color: glow.opacity(isDark ? 0.25 : 0.18), radius: 14, x: 0, y: 5)
     }
 
     private func glowColor(for category: String) -> Color {

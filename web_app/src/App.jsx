@@ -381,11 +381,11 @@ export default function App() {
             ) : (
               <motion.div
                 key={`dash-${activeCity.id}`}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28 }}
-                style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
               >
                 <MainWeatherCard city={activeCity} weather={activeWeather} unit={unit} />
 

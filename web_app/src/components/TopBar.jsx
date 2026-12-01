@@ -102,66 +102,66 @@ export default function TopBar({
         >
           <LiquidLogoMark size={30} />
           <div className="city-chips-scroll">
-          {cities.map((c) => {
-            const active = c.id === activeCityId;
-            return (
-              <div
-                key={c.id}
-                style={{
-                  position: 'relative',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '8px 12px',
-                  borderRadius: '999px',
-                  fontSize: '13px',
-                  fontWeight: active ? 700 : 500,
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  flexShrink: 0,
-                }}
-                onClick={() => onSelectCity(c.id)}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="activeCityPill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      borderRadius: '999px',
-                      background: 'var(--pill-active)',
-                      border: '1px solid var(--glass-highlight)',
-                      zIndex: 0,
-                    }}
-                  />
-                )}
-                <span style={{ position: 'relative', zIndex: 1 }}>{c.name}</span>
-                {cities.length > 1 && (
-                  <button
-                    type="button"
-                    aria-label={`Remove ${c.name}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onRemoveCity(c.id);
-                    }}
-                    style={{
-                      position: 'relative',
-                      zIndex: 1,
-                      background: 'transparent',
-                      border: 'none',
-                      color: 'var(--text-muted)',
-                      cursor: 'pointer',
-                      display: 'grid',
-                      placeItems: 'center',
-                    }}
-                  >
-                    <X size={12} />
-                  </button>
-                )}
-              </div>
-            );
-          })}
+            {cities.map((c) => {
+              const active = c.id === activeCityId;
+              return (
+                <div
+                  key={c.id}
+                  style={{
+                    position: 'relative',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '8px 12px',
+                    borderRadius: '999px',
+                    fontSize: '13px',
+                    fontWeight: active ? 700 : 500,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
+                  }}
+                  onClick={() => onSelectCity(c.id)}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="activeCityPill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: '999px',
+                        background: 'var(--pill-active)',
+                        border: '1px solid var(--glass-highlight)',
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1 }}>{c.name}</span>
+                  {cities.length > 1 && (
+                    <button
+                      type="button"
+                      aria-label={`Remove ${c.name}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onRemoveCity(c.id);
+                      }}
+                      style={{
+                        position: 'relative',
+                        zIndex: 1,
+                        background: 'transparent',
+                        border: 'none',
+                        color: 'var(--text-muted)',
+                        cursor: 'pointer',
+                        display: 'grid',
+                        placeItems: 'center',
+                      }}
+                    >
+                      <X size={12} />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 

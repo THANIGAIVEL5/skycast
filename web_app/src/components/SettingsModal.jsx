@@ -43,10 +43,10 @@ export default function SettingsModal({
           }}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            exit={{ opacity: 0, scale: 0.96, y: 6 }}
+            transition={{ type: 'spring', stiffness: 460, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
             className="glass-card"
             style={{
@@ -54,11 +54,11 @@ export default function SettingsModal({
               maxWidth: '460px',
               maxHeight: '88vh',
               overflowY: 'auto',
-              padding: '22px',
-              borderRadius: '26px',
+              padding: '18px',
+              borderRadius: '24px',
               display: 'flex',
               flexDirection: 'column',
-              gap: '16px',
+              gap: '12px',
             }}
           >
             {/* Header */}
