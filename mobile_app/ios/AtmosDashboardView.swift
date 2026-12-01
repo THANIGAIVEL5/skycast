@@ -7,7 +7,6 @@ struct AtmosDashboardView: View {
     @State private var selectedTab: AtmosTab = .dashboard
     @State private var showSearch   = false
     @State private var showSettings = false
-    @State private var isLowPower   = ProcessInfo.processInfo.isLowPowerModeEnabled
 
     enum AtmosTab: String, CaseIterable {
         case dashboard = "Dashboard"
@@ -25,7 +24,7 @@ struct AtmosDashboardView: View {
     var body: some View {
         let theme = currentTheme
         return ZStack {
-            AtmosBackdropView(category: vm.weather.category, theme: theme, colorScheme: colorScheme, isLowPower: isLowPower)
+            AtmosBackdropView(category: vm.weather.category, theme: theme, colorScheme: colorScheme)
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -80,9 +79,6 @@ struct AtmosDashboardView: View {
             }
         }
         .task { await vm.refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: .NSProcessInfoPowerStateDidChange)) { _ in
-            isLowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
-        }
         .onOpenURL { _ in vm.selectCity(AtmosSharedStore.loadSelectedCity()) }
         .sheet(isPresented: $showSearch)   { citySearchSheet }
         .sheet(isPresented: $showSettings) { AtmosSettingsView(vm: vm) }
@@ -205,12 +201,12 @@ struct AtmosDashboardView: View {
                 .font(.caption).foregroundStyle(secondaryText)
             }
             Spacer()
-            TimelineView(.periodic(from: .now, by: isLowPower ? 1.6 : 0.55)) { ctx in
-                let step = Int(ctx.date.timeIntervalSince1970 / (isLowPower ? 1.6 : 0.55)) % 3
+            TimelineView(.periodic(from: .now, by: 0.55)) { ctx in
+                let step = Int(ctx.date.timeIntervalSince1970 / 0.55) % 3
                 Image(AtmosWeatherAPI.charAssetName(category: w.category, frameIndex: step))
                     .resizable().scaledToFit()
                     .frame(width: 112, height: 112)
-                    .shadow(color: .black.opacity(isDark ? (isLowPower ? 0.18 : 0.35) : 0.14), radius: isLowPower ? 4 : 14, y: isLowPower ? 3 : 8)
+                    .shadow(color: .black.opacity(isDark ? 0.35 : 0.18), radius: 14, y: 8)
             }
         }
         .padding(14)
@@ -491,7 +487,6 @@ private struct AtmosBackdropView: View {
     let category: String
     let theme: AtmosTheme
     let colorScheme: ColorScheme
-    let isLowPower: Bool
 
     private var colors: [Color] {
         let base = theme.gradientColors(for: colorScheme)
@@ -530,20 +525,18 @@ private struct AtmosBackdropView: View {
 
     var body: some View {
         let particleOpacity = colorScheme == .light ? 0.32 : (category == "night" ? 0.35 : 0.16)
-        TimelineView(.animation(minimumInterval: isLowPower ? 1.0 : nil, paused: isLowPower)) { ctx in
+        TimelineView(.animation) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             ZStack {
                 LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
-                if !isLowPower {
-                    Canvas { ctx, size in
-                        for i in 0..<24 {
-                            let seed = Double(i) * 1.37
-                            let x = ((sin(seed * 3.1 + t * 0.12) * 0.5) + 0.5) * size.width
-                            let y = ((cos(seed * 2.3 + t * 0.09) * 0.5) + 0.5) * size.height
-                            let r = category == "rainy" ? 2.0 : 2.5 + sin(seed + t) * 1.2
-                            ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: r, height: r)),
-                                     with: .color(.white.opacity(particleOpacity)))
-                        }
+                Canvas { ctx, size in
+                    for i in 0..<24 {
+                        let seed = Double(i) * 1.37
+                        let x = ((sin(seed * 3.1 + t * 0.12) * 0.5) + 0.5) * size.width
+                        let y = ((cos(seed * 2.3 + t * 0.09) * 0.5) + 0.5) * size.height
+                        let r = category == "rainy" ? 2.0 : 2.5 + sin(seed + t) * 1.2
+                        ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: r, height: r)),
+                                 with: .color(.white.opacity(particleOpacity)))
                     }
                 }
             }

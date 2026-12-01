@@ -1,6 +1,5 @@
 import React, { Component, useEffect, useMemo, useState } from 'react';
 import { ShaderGradient, ShaderGradientCanvas } from '@shadergradient/react';
-import { isLowPowerDevice, usePageVisible } from '../utils/perfProfile';
 
 class WebGLBoundary extends Component {
   constructor(props) {
@@ -152,32 +151,27 @@ export default function WeatherBackground({
   const fallbackBg = CSS_FALLBACK[theme]?.[activeKey] || CSS_FALLBACK[theme].sunny;
   const orbs = AURORA_ORBS[activeKey] || AURORA_ORBS.sunny;
 
-  const isLowPower = useMemo(() => isLowPowerDevice(), []);
-  const pageVisible = usePageVisible();
-
   const isPhoneChip = useMemo(() => {
     if (typeof window === 'undefined') return false;
-    return window.innerWidth < 768 || isLowPower;
-  }, [isLowPower]);
+    return window.innerWidth < 768 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  }, []);
 
-  /* Rain / snow particles — 10 on low-power, 20 on phone chip, 36 on laptop/desktop */
-  const particleCount = isLowPower ? 10 : (isPhoneChip ? 20 : 36);
+  /* Rain / snow particles — 20 on phone chip, 36 on laptop/desktop */
   const particles = useMemo(
     () =>
-      Array.from({ length: particleCount }, (_, i) => ({
+      Array.from({ length: isPhoneChip ? 20 : 36 }, (_, i) => ({
         id: i,
-        left: `${(i * (100 / particleCount)) % 100}%`,
+        left: `${(i * (isPhoneChip ? 5.0 : 2.78)) % 100}%`,
         delay: `${(i * 0.11) % 4}s`,
         angle: category === 'stormy' ? (i % 2 === 0 ? '-15deg' : '-22deg') : '0deg',
       })),
-    [category, particleCount]
+    [category, isPhoneChip]
   );
 
   /* Stars for night */
-  const starCount = isLowPower ? 24 : 55;
   const stars = useMemo(
     () =>
-      Array.from({ length: starCount }, (_, i) => ({
+      Array.from({ length: 55 }, (_, i) => ({
         id: i,
         left: `${(i * 7.3 + 11) % 100}%`,
         top:  `${(i * 5.7 + 5)  % 60}%`,
@@ -185,7 +179,7 @@ export default function WeatherBackground({
         dur:  `${2.4 + (i % 5) * 0.6}s`,
         delay:`${(i * 0.17) % 3}s`,
       })),
-    [starCount]
+    []
   );
 
   /* Cloud wisps for cloudy */
@@ -229,8 +223,8 @@ export default function WeatherBackground({
         transition: 'background 0.6s ease',
       }}
     >
-      {/* ── ShaderGradient layer (skipped on low-power / hidden tab to save GPU & battery) ── */}
-      {!reducedMotion && !isLowPower && pageVisible && (
+      {/* ── ShaderGradient layer ── */}
+      {!reducedMotion && (
         <WebGLBoundary fallback={staticLayer}>
           <ShaderGradientCanvas
             style={{
