@@ -184,10 +184,8 @@ struct AtmosSettingsView: View {
 
     private func sectionLabel(_ title: String, icon: String) -> some View {
         Label(title, systemImage: icon)
-            .font(.caption.bold())
+            .font(.footnote.weight(.semibold))
             .foregroundStyle(secondaryText)
-            .textCase(.uppercase)
-            .tracking(0.8)
     }
 
     private func settingsCard<C: View>(@ViewBuilder content: () -> C) -> some View {

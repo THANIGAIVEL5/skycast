@@ -11,7 +11,6 @@ struct AtmosDashboardView: View {
     enum AtmosTab: String, CaseIterable {
         case dashboard = "Dashboard"
         case orb3D     = "3D Orb"
-        case widgets   = "Widgets"
     }
 
     private var isDark: Bool { colorScheme == .dark }
@@ -73,7 +72,6 @@ struct AtmosDashboardView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                             .padding(.horizontal, 12)
                             .padding(.bottom, 8)
-                    case .widgets: widgetPreviewScroll
                     }
                 }
             }
@@ -188,17 +186,20 @@ struct AtmosDashboardView: View {
                 Text(w.cityName).font(.title2.bold()).foregroundStyle(primaryText)
                 Text("\(temp)°")
                     .font(.system(size: 64, weight: .bold, design: .rounded))
+                    .monospacedDigit()
                     .foregroundStyle(primaryText)
                     .contentTransition(.numericText())
                 Text(w.conditionLabel)
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(primaryText.opacity(0.88))
-                HStack(spacing: 10) {
-                    Text("H:\(high)°  L:\(low)°")
-                    Text("•")
-                    Text("Sunrise \(w.sunrise)")
+                HStack(spacing: 12) {
+                    Text("High \(high)°")
+                    Text("Low \(low)°")
+                    Label(w.sunrise, systemImage: "sunrise.fill")
                 }
-                .font(.caption).foregroundStyle(secondaryText)
+                .font(.caption.weight(.medium))
+                .monospacedDigit()
+                .foregroundStyle(secondaryText)
             }
             Spacer()
             TimelineView(.periodic(from: .now, by: 0.55)) { ctx in
@@ -233,8 +234,8 @@ struct AtmosDashboardView: View {
     private var hourlyCard: some View {
         let chipBg = isDark ? Color.white.opacity(0.08) : Color.white.opacity(0.50)
         return VStack(alignment: .leading, spacing: 10) {
-            Label("HOURLY FORECAST", systemImage: "clock")
-                .font(.caption.bold()).foregroundStyle(secondaryText)
+            Label("Hourly Forecast", systemImage: "clock")
+                .font(.footnote.weight(.semibold)).foregroundStyle(secondaryText)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(vm.weather.hourly) { item in
@@ -244,7 +245,7 @@ struct AtmosDashboardView: View {
                             Image(systemName: AtmosWeatherAPI.sfSymbol(for: item.weatherCode, isDay: item.isDay))
                                 .symbolRenderingMode(.multicolor).font(.body)
                             Text("\(vm.weather.formattedTemp(item.tempC, useFahrenheit: vm.useFahrenheit))°")
-                                .font(.subheadline.bold()).foregroundStyle(primaryText)
+                                .font(.subheadline.bold()).monospacedDigit().foregroundStyle(primaryText)
                         }
                         .frame(width: 56).padding(.vertical, 8)
                         .background(chipBg, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -252,7 +253,7 @@ struct AtmosDashboardView: View {
                 }
             }
         }
-        .padding(16)
+        .padding(14)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(cardBorder, lineWidth: 1))
     }
@@ -265,22 +266,23 @@ struct AtmosDashboardView: View {
         let acc    = accent
         let sun    = Color(red: 0.95, green: 0.58, blue: 0.16)
 
-        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
             aqiTile(aqi: aqi, label: w.airQuality?.label ?? "Good", color: aqiCol)
-            metricTile("FEELS LIKE",  value: "\(feels)°",                       sub: "Humidity \(w.humidity)%",                        icon: "thermometer.medium", accent: acc)
-            metricTile("WIND",        value: "\(Int(w.windKmh.rounded())) km/h", sub: "UV Index \(String(format: "%.1f", w.uvIndex))", icon: "wind",               accent: acc)
-            metricTile("SUNSET",      value: w.sunset,                          sub: "Sunrise \(w.sunrise)",                           icon: "sunset.fill",        accent: sun)
+            metricTile("Feels Like", value: "\(feels)°",                       sub: "Humidity \(w.humidity)%",                        icon: "thermometer.medium", accent: acc)
+            metricTile("Wind",       value: "\(Int(w.windKmh.rounded())) km/h", sub: "UV Index \(String(format: "%.1f", w.uvIndex))", icon: "wind",               accent: acc)
+            metricTile("Sunset",     value: w.sunset,                          sub: "Sunrise \(w.sunrise)",                           icon: "sunset.fill",        accent: sun)
         }
     }
 
     private func aqiTile(aqi: Int, label: String, color: Color) -> some View {
         let progress = min(max(Double(aqi) / 200.0, 0.06), 1.0)
         return VStack(alignment: .leading, spacing: 6) {
-            Label("AIR QUALITY", systemImage: "aqi.medium")
-                .font(.caption2.bold()).foregroundStyle(secondaryText)
+            Label("Air Quality", systemImage: "aqi.medium")
+                .font(.caption.weight(.semibold)).foregroundStyle(secondaryText)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("\(aqi)").font(.title3.bold()).foregroundStyle(primaryText)
+                Text("\(aqi)").font(.title3.bold()).monospacedDigit().foregroundStyle(primaryText)
                 Text(label).font(.caption.weight(.semibold)).foregroundStyle(color)
+                    .lineLimit(1).minimumScaleFactor(0.85)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
@@ -294,7 +296,7 @@ struct AtmosDashboardView: View {
             .frame(height: 5)
             .padding(.top, 2)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(14)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(color.opacity(0.35), lineWidth: 1))
@@ -314,11 +316,13 @@ struct AtmosDashboardView: View {
                             icon: String, accent: Color) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(title, systemImage: icon)
-                .font(.caption2.bold()).foregroundStyle(secondaryText)
-            Text(value).font(.title3.bold()).foregroundStyle(primaryText)
-            Text(sub).font(.caption).foregroundStyle(secondaryText)
+                .font(.caption.weight(.semibold)).foregroundStyle(secondaryText)
+            Text(value).font(.title3.bold()).monospacedDigit().foregroundStyle(primaryText)
+                .lineLimit(1).minimumScaleFactor(0.85)
+            Text(sub).font(.caption).monospacedDigit().foregroundStyle(secondaryText)
+                .lineLimit(1).minimumScaleFactor(0.85)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(14)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(accent.opacity(0.32), lineWidth: 1))
@@ -330,8 +334,8 @@ struct AtmosDashboardView: View {
         let span = max(weekMax - weekMin, 1)
 
         return VStack(alignment: .leading, spacing: 10) {
-            Label("7-DAY FORECAST", systemImage: "calendar")
-                .font(.caption.bold()).foregroundStyle(secondaryText)
+            Label("7-Day Forecast", systemImage: "calendar")
+                .font(.footnote.weight(.semibold)).foregroundStyle(secondaryText)
             ForEach(vm.weather.daily) { day in
                 let lowFrac  = (day.lowC - weekMin) / span
                 let highFrac = (day.highC - weekMin) / span
@@ -341,16 +345,16 @@ struct AtmosDashboardView: View {
                     Image(systemName: AtmosWeatherAPI.sfSymbol(for: day.weatherCode, isDay: true))
                         .symbolRenderingMode(.multicolor).frame(width: 24)
                     if day.precipProb > 0 {
-                        Text("\(day.precipProb)%").font(.caption2.bold())
+                        Text("\(day.precipProb)%").font(.caption2.bold()).monospacedDigit()
                             .foregroundStyle(isDark ? Color.cyan.opacity(0.9) : Color.blue)
-                            .frame(width: 32, alignment: .leading)
+                            .frame(width: 34, alignment: .leading)
                     } else {
-                        Spacer().frame(width: 32)
+                        Spacer().frame(width: 34)
                     }
 
                     Text("\(vm.weather.formattedTemp(day.lowC, useFahrenheit: vm.useFahrenheit))°")
-                        .font(.subheadline).foregroundStyle(secondaryText)
-                        .frame(width: 32, alignment: .trailing)
+                        .font(.subheadline).monospacedDigit().foregroundStyle(secondaryText)
+                        .frame(width: 34, alignment: .trailing)
 
                     GeometryReader { geo in
                         let barStart = geo.size.width * lowFrac
@@ -369,81 +373,15 @@ struct AtmosDashboardView: View {
                     .frame(height: 5)
 
                     Text("\(vm.weather.formattedTemp(day.highC, useFahrenheit: vm.useFahrenheit))°")
-                        .font(.subheadline.bold()).foregroundStyle(primaryText)
-                        .frame(width: 32, alignment: .trailing)
+                        .font(.subheadline.bold()).monospacedDigit().foregroundStyle(primaryText)
+                        .frame(width: 34, alignment: .trailing)
                 }
                 .padding(.vertical, 4)
             }
         }
-        .padding(16)
+        .padding(14)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(cardBorder, lineWidth: 1))
-    }
-
-    // MARK: - Widget Previews
-
-    private var widgetPreviewScroll: some View {
-        let acc  = accent
-        // Widgets always use rich dark/midnight surfaces matching WidgetKit
-        let grad = currentTheme.gradientColors(for: .dark)
-
-        return ScrollView(showsIndicators: false) {
-            VStack(spacing: 20) {
-                VStack(spacing: 4) {
-                    Text("WidgetKit Previews").font(.headline.bold()).foregroundStyle(primaryText)
-                    Text("Live previews of your home-screen widgets")
-                        .font(.caption).foregroundStyle(secondaryText)
-                }
-
-                TimelineView(.periodic(from: .now, by: 0.7)) { ctx in
-                    let frame = Int(ctx.date.timeIntervalSince1970 / 0.7) % 3
-                    let entry = AtmosWeatherEntry(date: ctx.date, frameIndex: frame,
-                                                  data: vm.weather, useFahrenheit: vm.useFahrenheit)
-                    VStack(spacing: 18) {
-                        widgetCard("Small  2×2",  width: 158, height: 158,
-                                   grad: grad, accent: acc) {
-                            AtmosWidgetPreviewBody(entry: entry, style: .small)
-                        }
-                        widgetCard("Medium  4×2", width: 338, height: 158,
-                                   grad: grad, accent: acc) {
-                            AtmosWidgetPreviewBody(entry: entry, style: .medium)
-                        }
-                        widgetCard("Large  4×4",  width: 338, height: 322,
-                                   grad: grad, accent: acc) {
-                            AtmosWidgetPreviewBody(entry: entry, style: .large)
-                        }
-                    }
-                }
-
-                HStack(spacing: 10) {
-                    Image(systemName: "info.circle.fill").foregroundStyle(acc)
-                    Text("Long-press your Home Screen → Widgets → Atmos to add live widgets.")
-                        .font(.caption).foregroundStyle(secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(14)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(cardBorder, lineWidth: 1))
-            }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 32)
-        }
-    }
-
-    private func widgetCard<C: View>(_ title: String, width: CGFloat, height: CGFloat,
-                                     grad: [Color], accent: Color,
-                                     @ViewBuilder content: () -> C) -> some View {
-        VStack(spacing: 8) {
-            Text(title).font(.caption.bold()).foregroundStyle(secondaryText)
-            content()
-                .frame(width: width, height: height)
-                .background(LinearGradient(colors: grad,
-                                           startPoint: .topLeading, endPoint: .bottomTrailing))
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .stroke(accent.opacity(0.45), lineWidth: 1.5))
-                .shadow(color: accent.opacity(0.18), radius: 18, y: 8)
-        }
     }
 
     // MARK: - City Search Sheet

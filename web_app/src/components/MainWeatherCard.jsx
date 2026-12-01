@@ -117,25 +117,17 @@ export default function MainWeatherCard({ city, weather, unit }) {
             style={{
               fontSize: '15px',
               color: 'var(--text-secondary)',
-              marginTop: '10px',
+              marginTop: '8px',
               maxWidth: '460px',
               lineHeight: 1.5,
             }}
           >
-            Feels like <strong>{formatTemp(cur.apparent_temperature, unit, true)}</strong> with{' '}
-            {Math.round(cur.relative_humidity_2m)}% humidity and UV index{' '}
+            Feels like <strong>{formatTemp(cur.apparent_temperature, unit, true)}</strong>,{' '}
+            {Math.round(cur.relative_humidity_2m)}% humidity, UV index{' '}
             <strong>{(cur.uv_index ?? 0).toFixed(1)}</strong> ({uvCategory(cur.uv_index ?? 0)}).
           </p>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'baseline',
-              gap: '24px',
-              marginTop: '24px',
-            }}
-          >
+          <div className="hero-metrics-row">
             <span
               style={{
                 fontSize: 'clamp(72px, 11vw, 108px)',

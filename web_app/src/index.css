@@ -180,12 +180,26 @@ button:active,
   gap: 14px;
 }
 
+.hero-metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (min-width: 768px) {
   .hero-split {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
     text-align: left;
+  }
+
+  .hero-metrics-row {
+    justify-content: flex-start;
   }
 }
 
