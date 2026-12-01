@@ -3,17 +3,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   Download,
   LocateFixed,
-  Moon,
-  Palette,
   Plus,
   RefreshCw,
   Search,
-  Sun,
+  Settings,
   X,
 } from 'lucide-react';
 import AnimatedUiIcon from './AnimatedUiIcon';
 import LiquidLogoMark from './LiquidLogoMark';
-import { BG_THEMES } from './WeatherBackground';
 import { searchCitiesApi } from '../services/weatherApi';
 
 export default function TopBar({
@@ -27,10 +24,7 @@ export default function TopBar({
   isRefreshing,
   unit,
   onToggleUnit,
-  theme,
-  onToggleTheme,
-  bgTheme,
-  onCycleBgTheme,
+  onOpenSettings,
   onOpenInstall,
   canPromptInstall,
 }) {
@@ -217,37 +211,6 @@ export default function TopBar({
 
           <button
             type="button"
-            title={`Background theme: ${BG_THEMES.find((t) => t.id === bgTheme)?.label || 'Live Weather'}`}
-            onClick={onCycleBgTheme}
-            style={{
-              ...iconBtnStyle,
-              width: 'auto',
-              padding: '0 12px',
-              gap: '6px',
-              display: 'inline-flex',
-              fontSize: '12px',
-              fontWeight: 600,
-            }}
-          >
-            <AnimatedUiIcon icon={Palette} size={15} variant="rock" />
-            <span>{BG_THEMES.find((t) => t.id === bgTheme)?.label || 'Live'}</span>
-          </button>
-
-          <button
-            type="button"
-            title="Toggle light/dark theme"
-            onClick={onToggleTheme}
-            style={iconBtnStyle}
-          >
-            {theme === 'dark' ? (
-              <AnimatedUiIcon icon={Sun} size={16} variant="spin" />
-            ) : (
-              <AnimatedUiIcon icon={Moon} size={16} variant="rock" />
-            )}
-          </button>
-
-          <button
-            type="button"
             title="Download / Install App (Mobile & Windows)"
             onClick={onOpenInstall}
             style={{
@@ -263,6 +226,19 @@ export default function TopBar({
           >
             <AnimatedUiIcon icon={Download} size={15} variant="float" />
             <span>Install</span>
+          </button>
+
+          <button
+            type="button"
+            title="Settings"
+            aria-label="Settings"
+            onClick={onOpenSettings}
+            style={{
+              ...iconBtnStyle,
+              borderColor: 'rgba(56, 189, 248, 0.45)',
+            }}
+          >
+            <AnimatedUiIcon icon={Settings} size={16} variant="rock" />
           </button>
 
           <button

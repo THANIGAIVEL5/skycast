@@ -14,6 +14,7 @@ import AirQualityCard from './components/AirQualityCard';
 import WeatherAlerts from './components/WeatherAlerts';
 import WidgetStudio from './components/WidgetStudio';
 import InstallAppModal from './components/InstallAppModal';
+import SettingsModal from './components/SettingsModal';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import {
   detectBrowserLocation,
@@ -44,14 +45,24 @@ export default function App() {
 
   const [activeCityId, setActiveCityId] = useState(() => cities[0]?.id || FALLBACK_CITIES[0].id);
   const [unit, setUnit] = useState(() => localStorage.getItem(UNIT_KEY) || 'C');
-  const [theme, setTheme] = useState(() => localStorage.getItem(THEME_KEY) || 'dark');
-  const [bgTheme, setBgTheme] = useState(() => localStorage.getItem(BG_THEME_KEY) || 'auto');
+  const [appearanceMode, setAppearanceMode] = useState(() => localStorage.getItem(THEME_KEY) || 'system');
+  const [systemDark, setSystemDark] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ?? true
+      : true
+  );
+  const theme = appearanceMode === 'system' ? (systemDark ? 'dark' : 'light') : appearanceMode;
+  const [bgTheme, setBgTheme] = useState(() => {
+    const saved = localStorage.getItem(BG_THEME_KEY) || 'auto';
+    return BG_THEMES.some((t) => t.id === saved) ? saved : 'auto';
+  });
   const isStandaloneWidget =
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('mode') === 'widget';
 
   const [viewMode, setViewMode] = useState(isStandaloneWidget ? 'widget' : 'dashboard'); // 'dashboard' | 'widget'
   const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -70,9 +81,22 @@ export default function App() {
   const activeWeather = weatherByCity[activeCity?.id];
 
   useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!mq) return undefined;
+    const onChange = (e) => setSystemDark(e.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_KEY, theme);
-  }, [theme]);
+    localStorage.setItem(THEME_KEY, appearanceMode);
+    try {
+      window.AtmosAndroid?.setAppearance?.(theme);
+    } catch {
+      // Non-Android browser
+    }
+  }, [theme, appearanceMode]);
 
   useEffect(() => {
     localStorage.setItem(CITIES_KEY, JSON.stringify(cities));
@@ -245,10 +269,7 @@ export default function App() {
               isRefreshing={refreshing}
               unit={unit}
               onToggleUnit={() => setUnit((u) => (u === 'C' ? 'F' : 'C'))}
-              theme={theme}
-              onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-              bgTheme={bgTheme}
-              onCycleBgTheme={handleCycleBgTheme}
+              onOpenSettings={() => setSettingsOpen(true)}
               onOpenInstall={() => setInstallModalOpen(true)}
               canPromptInstall={Boolean(deferredPrompt)}
             />
@@ -404,6 +425,16 @@ export default function App() {
         canPromptInstall={Boolean(deferredPrompt)}
         isInstalled={isInstalled}
         onTriggerInstall={handleTriggerInstall}
+      />
+
+      <SettingsModal
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        appearanceMode={appearanceMode}
+        onChangeAppearance={setAppearanceMode}
+        resolvedTheme={theme}
+        bgTheme={bgTheme}
+        onChangeBgTheme={setBgTheme}
       />
     </div>
   );

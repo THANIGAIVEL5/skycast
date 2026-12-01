@@ -16,11 +16,12 @@ class WebGLBoundary extends Component {
 }
 
 export const BG_THEMES = [
-  { id: 'auto', label: 'Live Weather' },
-  { id: 'midnight', label: 'Midnight Slate' },
-  { id: 'sand', label: 'Warm Sand' },
-  { id: 'forest', label: 'Misty Forest' },
-  { id: 'arctic', label: 'Arctic Frost' },
+  { id: 'auto', label: 'Live Weather', dark: ['#1E293B', '#0B0F17'], light: ['#DCEAFB', '#F5F8FC'], accentDark: '#38BDF8', accentLight: '#0284C7' },
+  { id: 'midnight', label: 'Midnight', dark: ['#141C38', '#080D1F'], light: ['#C2D9FA', '#E8F0FE'], accentDark: '#7DBDFF', accentLight: '#296BD9' },
+  { id: 'ocean', label: 'Ocean', dark: ['#0A3866', '#031733'], light: ['#ADE3FA', '#E0F7FF'], accentDark: '#4DD9F2', accentLight: '#0A85C2' },
+  { id: 'aurora', label: 'Aurora', dark: ['#0A4238', '#140A33'], light: ['#B8F0E0', '#E0EDFC'], accentDark: '#4DF2B3', accentLight: '#0D9470' },
+  { id: 'desert', label: 'Desert', dark: ['#4D240A', '#1F0F05'], light: ['#FADBBD', '#FFF2E3'], accentDark: '#FFAD40', accentLight: '#CC660F' },
+  { id: 'rose', label: 'Rose', dark: ['#471229', '#1A0814'], light: ['#FAD1E0', '#FFF0F5'], accentDark: '#FF73A6', accentLight: '#D12E70' },
 ];
 
 const SHADER_PRESETS = {
@@ -31,10 +32,11 @@ const SHADER_PRESETS = {
     stormy:   { c1: '#3c4366', c2: '#28344a', c3: '#060911', speed: 0.30 },
     snowy:    { c1: '#94a8be', c2: '#505e78', c3: '#0b111c', speed: 0.12 },
     night:    { c1: '#262b47', c2: '#181c30', c3: '#060911', speed: 0.12 },
-    midnight: { c1: '#334155', c2: '#1e293b', c3: '#070b14', speed: 0.16 },
-    sand:     { c1: '#a67c52', c2: '#6e5038', c3: '#14100c', speed: 0.16 },
-    forest:   { c1: '#3f5e53', c2: '#283d36', c3: '#09110e', speed: 0.15 },
-    arctic:   { c1: '#7d98b3', c2: '#465d75', c3: '#0a111a', speed: 0.14 },
+    midnight: { c1: '#26396b', c2: '#141c38', c3: '#080d1f', speed: 0.16 },
+    ocean:    { c1: '#0e528a', c2: '#0a3866', c3: '#031733', speed: 0.17 },
+    aurora:   { c1: '#0d6354', c2: '#1d144a', c3: '#09111e', speed: 0.16 },
+    desert:   { c1: '#8f4719', c2: '#4d240a', c3: '#1a0c04', speed: 0.15 },
+    rose:     { c1: '#7d2049', c2: '#471229', c3: '#180612', speed: 0.15 },
   },
   light: {
     sunny:    { c1: '#e6cfa3', c2: '#d8b48a', c3: '#f5efe6', speed: 0.18 },
@@ -43,10 +45,11 @@ const SHADER_PRESETS = {
     stormy:   { c1: '#8e97b0', c2: '#6b768c', c3: '#cfd6e0', speed: 0.28 },
     snowy:    { c1: '#e2ebf2', c2: '#cbd5e1', c3: '#f8fafc', speed: 0.12 },
     night:    { c1: '#9aa4c2', c2: '#7e88a3', c3: '#dfe4ee', speed: 0.12 },
-    midnight: { c1: '#cbd5e1', c2: '#94a3b8', c3: '#e2e8f0', speed: 0.15 },
-    sand:     { c1: '#e6d2b5', c2: '#cfa97e', c3: '#f7f1e8', speed: 0.15 },
-    forest:   { c1: '#bfd4cb', c2: '#8faea1', c3: '#edf3f0', speed: 0.14 },
-    arctic:   { c1: '#dce8f2', c2: '#b3c9de', c3: '#f2f7fb', speed: 0.14 },
+    midnight: { c1: '#b8cff5', c2: '#c2d9fa', c3: '#e8f0fe', speed: 0.15 },
+    ocean:    { c1: '#96d7f5', c2: '#ade3fa', c3: '#e0f7ff', speed: 0.15 },
+    aurora:   { c1: '#9fe6d2', c2: '#b8d4f5', c3: '#edf7fb', speed: 0.14 },
+    desert:   { c1: '#f2c89d', c2: '#fadbbd', c3: '#fff2e3', speed: 0.14 },
+    rose:     { c1: '#f2b8cd', c2: '#fad1e0', c3: '#fff0f5', speed: 0.14 },
   },
 };
 
@@ -58,10 +61,11 @@ const CSS_FALLBACK = {
     stormy:   'radial-gradient(circle at 70% 10%, rgba(60, 67, 102, 0.24), transparent 48%), linear-gradient(180deg, #060911 0%, #121728 100%)',
     snowy:    'radial-gradient(circle at 80% 14%, rgba(148, 168, 190, 0.22), transparent 50%), linear-gradient(180deg, #0B111C 0%, #172030 100%)',
     night:    'radial-gradient(circle at 80% 12%, rgba(55, 65, 105, 0.24), transparent 50%), linear-gradient(180deg, #060911 0%, #0E1322 100%)',
-    midnight: 'radial-gradient(circle at 75% 15%, rgba(51, 65, 85, 0.28), transparent 52%), linear-gradient(180deg, #070B14 0%, #111827 100%)',
-    sand:     'radial-gradient(circle at 80% 15%, rgba(166, 124, 82, 0.28), transparent 52%), linear-gradient(180deg, #14100C 0%, #241C14 100%)',
-    forest:   'radial-gradient(circle at 78% 14%, rgba(63, 94, 83, 0.28), transparent 52%), linear-gradient(180deg, #09110E 0%, #13211C 100%)',
-    arctic:   'radial-gradient(circle at 78% 14%, rgba(125, 152, 179, 0.26), transparent 52%), linear-gradient(180deg, #0A111A 0%, #162231 100%)',
+    midnight: 'radial-gradient(circle at 75% 15%, rgba(79, 125, 255, 0.22), transparent 52%), linear-gradient(180deg, #141C38 0%, #080D1F 100%)',
+    ocean:    'radial-gradient(circle at 78% 14%, rgba(56, 189, 248, 0.22), transparent 52%), linear-gradient(180deg, #0A3866 0%, #031733 100%)',
+    aurora:   'radial-gradient(circle at 78% 14%, rgba(52, 211, 153, 0.22), transparent 52%), linear-gradient(180deg, #0A4238 0%, #140A33 100%)',
+    desert:   'radial-gradient(circle at 80% 15%, rgba(251, 146, 60, 0.22), transparent 52%), linear-gradient(180deg, #4D240A 0%, #1F0F05 100%)',
+    rose:     'radial-gradient(circle at 78% 14%, rgba(244, 114, 182, 0.22), transparent 52%), linear-gradient(180deg, #471229 0%, #1A0814 100%)',
   },
   light: {
     sunny:    'linear-gradient(180deg, #F5EFE6 0%, #E6CFA3 100%)',
@@ -70,10 +74,11 @@ const CSS_FALLBACK = {
     stormy:   'linear-gradient(180deg, #CFD6E0 0%, #8E97B0 100%)',
     snowy:    'linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 100%)',
     night:    'linear-gradient(180deg, #DFE4EE 0%, #9AA4C2 100%)',
-    midnight: 'linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 100%)',
-    sand:     'linear-gradient(180deg, #F7F1E8 0%, #E6D2B5 100%)',
-    forest:   'linear-gradient(180deg, #EDF3F0 0%, #BFD4CB 100%)',
-    arctic:   'linear-gradient(180deg, #F2F7FB 0%, #DCE8F2 100%)',
+    midnight: 'linear-gradient(180deg, #C2D9FA 0%, #E8F0FE 100%)',
+    ocean:    'linear-gradient(180deg, #ADE3FA 0%, #E0F7FF 100%)',
+    aurora:   'linear-gradient(180deg, #B8F0E0 0%, #E0EDFC 100%)',
+    desert:   'linear-gradient(180deg, #FADBBD 0%, #FFF2E3 100%)',
+    rose:     'linear-gradient(180deg, #FAD1E0 0%, #FFF0F5 100%)',
   },
 };
 

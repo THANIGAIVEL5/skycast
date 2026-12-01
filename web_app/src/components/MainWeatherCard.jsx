@@ -6,10 +6,20 @@ import AnimatedUiIcon from './AnimatedUiIcon';
 import WeatherOrb3D from './WeatherOrb3D';
 import { formatClockTime, formatTemp, mapWmoCondition, uvCategory } from '../utils/weatherUtils';
 
+const CATEGORY_GLOW = {
+  sunny:  'rgba(245, 184, 46, 0.45)',
+  rainy:  'rgba(71, 153, 245, 0.45)',
+  stormy: 'rgba(140, 89, 242, 0.45)',
+  snowy:  'rgba(115, 199, 245, 0.45)',
+  cloudy: 'rgba(143, 163, 199, 0.35)',
+  night:  'rgba(122, 128, 224, 0.40)',
+};
+
 export default function MainWeatherCard({ city, weather, unit }) {
   const cur = weather.current;
   const today = weather.daily?.[0];
   const { category, label } = mapWmoCondition(cur.weather_code, cur.is_day === 1);
+  const glowColor = CATEGORY_GLOW[category] || CATEGORY_GLOW.sunny;
 
   const updatedText = weather.fetchedAt
     ? new Date(weather.fetchedAt).toLocaleTimeString([], {
@@ -21,6 +31,10 @@ export default function MainWeatherCard({ city, weather, unit }) {
   return (
     <motion.section
       className="glass-card hero-stage"
+      style={{
+        borderColor: glowColor,
+        boxShadow: `0 16px 40px -12px ${glowColor.replace(/[\d.]+\)$/, '0.24)')}`,
+      }}
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: 'easeOut' }}

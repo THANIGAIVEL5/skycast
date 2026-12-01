@@ -18,6 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewAssetLoader
 
 class MainActivity : AppCompatActivity() {
@@ -149,6 +150,17 @@ class MainActivity : AppCompatActivity() {
         webView.destroy()
         super.onDestroy()
     }
+
+    fun applySystemBarAppearance(isLight: Boolean) {
+        val barColor = Color.parseColor(if (isLight) "#DCEAFB" else "#070B14")
+        window.statusBarColor = barColor
+        window.navigationBarColor = barColor
+        webView.setBackgroundColor(barColor)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = isLight
+            isAppearanceLightNavigationBars = isLight
+        }
+    }
 }
 
 private class AtmosWidgetBridge(private val activity: MainActivity) {
@@ -161,5 +173,12 @@ private class AtmosWidgetBridge(private val activity: MainActivity) {
             .putString("lon", lon)
             .apply()
         AtmosWidgetUpdater.refreshAll(activity)
+    }
+
+    @JavascriptInterface
+    fun setAppearance(mode: String) {
+        activity.runOnUiThread {
+            activity.applySystemBarAppearance(mode == "light")
+        }
     }
 }
