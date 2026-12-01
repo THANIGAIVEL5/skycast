@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { Suspense, lazy, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Droplets, MapPin, Sun, Wind } from 'lucide-react';
 import AnimatedNumber from './AnimatedNumber';
@@ -6,8 +6,15 @@ import AnimatedUiIcon from './AnimatedUiIcon';
 import LiquidGlassSurface from './LiquidGlassSurface';
 import LiquidLogoMark from './LiquidLogoMark';
 import WeatherIcon from './WeatherIcon';
-import WeatherOrb3D from './WeatherOrb3D';
+import WeatherIllustration from './WeatherIllustration';
 import { formatTemp, mapWmoCondition, uvCategory } from '../utils/weatherUtils';
+
+const LazyWeatherOrb3D = lazy(() => import('./WeatherOrb3D'));
+const WeatherOrb3D = (props) => (
+  <Suspense fallback={<WeatherIllustration category={props.category} size={props.size || 80} />}>
+    <LazyWeatherOrb3D {...props} />
+  </Suspense>
+);
 
 const WIDGET_LAYOUTS = [
   { id: 'pill', name: 'Pill 2×1' },

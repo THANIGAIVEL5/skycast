@@ -82,9 +82,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
           'motion-vendor': ['framer-motion'],
-          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei', '@shadergradient/react'],
+          'three-core': ['three', '@react-three/fiber'],
+          'shader-bg': ['@shadergradient/react', '@react-three/drei'],
         },
       },
     },

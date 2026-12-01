@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, MapPin, Sunrise, Sunset } from 'lucide-react';
 import AnimatedNumber from './AnimatedNumber';
 import AnimatedUiIcon from './AnimatedUiIcon';
-import WeatherOrb3D from './WeatherOrb3D';
+import WeatherIllustration from './WeatherIllustration';
 import { formatClockTime, formatTemp, mapWmoCondition, uvCategory } from '../utils/weatherUtils';
+
+const WeatherOrb3D = lazy(() => import('./WeatherOrb3D'));
+const ORB_SIZES = { S: 136, M: 174, L: 214 };
+const ORB_SIZE_KEY = 'atmos_orb_size_v1';
 
 const CATEGORY_GLOW = {
   sunny: 'rgba(245, 184, 46, 0.45)',
@@ -16,6 +20,24 @@ const CATEGORY_GLOW = {
 };
 
 export default function MainWeatherCard({ city, weather, unit }) {
+  const [orbSizeKey, setOrbSizeKey] = useState(() => {
+    try {
+      const saved = localStorage.getItem(ORB_SIZE_KEY);
+      return saved && ORB_SIZES[saved] ? saved : 'M';
+    } catch {
+      return 'M';
+    }
+  });
+  const orbPx = ORB_SIZES[orbSizeKey] || ORB_SIZES.M;
+
+  const handleOrbSizeChange = (key) => {
+    setOrbSizeKey(key);
+    try {
+      localStorage.setItem(ORB_SIZE_KEY, key);
+    } catch {
+      // Ignore storage failures
+    }
+  };
   const cur = weather.current;
   const today = weather.daily?.[0];
   const { category, label } = mapWmoCondition(cur.weather_code, cur.is_day === 1);
@@ -171,7 +193,48 @@ export default function MainWeatherCard({ city, weather, unit }) {
           </div>
         </div>
 
-        <WeatherOrb3D category={category} size={156} />
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+          <Suspense fallback={<WeatherIllustration category={category} size={orbPx} />}>
+            <WeatherOrb3D category={category} size={orbPx} />
+          </Suspense>
+
+          <div
+            role="group"
+            aria-label="Character size variation"
+            style={{
+              display: 'inline-flex',
+              padding: '2px',
+              borderRadius: '999px',
+              background: 'var(--pill-bg)',
+              border: '1px solid var(--glass-border)',
+              gap: '2px',
+            }}
+          >
+            {Object.keys(ORB_SIZES).map((k) => {
+              const active = orbSizeKey === k;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => handleOrbSizeChange(k)}
+                  title={`Character size ${k} (${ORB_SIZES[k]}px)`}
+                  style={{
+                    border: 'none',
+                    borderRadius: '999px',
+                    padding: '3px 9px',
+                    fontSize: '10.5px',
+                    fontWeight: active ? 700 : 500,
+                    background: active ? 'var(--pill-active)' : 'transparent',
+                    color: active ? 'var(--text-primary)' : 'var(--text-muted)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {k}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </motion.section>
   );
