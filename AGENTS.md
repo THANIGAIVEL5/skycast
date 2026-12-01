@@ -20,7 +20,7 @@ Base path: `C:\Users\kranj\.gemini\config\skills\<skill>\SKILL.md`
 - **Always active:** `context-efficiency`, `verification-before-completion` (verify CI/build output before claiming done)
 - **iOS / SwiftUI / WidgetKit (`mobile_app/ios/`):** `swiftui-expert-skill`, `swiftui-ui-patterns`, `ios-review`
 - **Android / Kotlin (`mobile_app/android/`):** `android-kotlin`
-- **Web 3D Orb (`three.js`):** `threejs-fundamentals`
+- **Web 3D Orb & React (`web_app/src/`):** `threejs-fundamentals`, `react-component-performance`
 - **UI / UX Design & Audit:** `ui-ux-pro-max`, `hallmark` (new web UI/pages or `/hallmark` redesign/audit), `taste-skill` (`C:\Users\kranj\.gemini\config\skills\taste-skill\skills\taste-skill\SKILL.md` — web frontend design/restyle/polish)
 - **CI Failures (`.github/workflows/`):** `github-actions-debugger`
 - **Large Multi-File Scans:** `delegate-reading`

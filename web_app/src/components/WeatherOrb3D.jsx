@@ -117,7 +117,9 @@ function RainStreaks() {
 
 function SculptedWeatherCharacter({ category }) {
   const rootRef = useRef();
+  const torsoRef = useRef();
   const headGroupRef = useRef();
+  const mouthRef = useRef();
   const leftEyeRef = useRef();
   const rightEyeRef = useRef();
   const leftArmRef = useRef();
@@ -126,6 +128,7 @@ function SculptedWeatherCharacter({ category }) {
   const rightLegRef = useRef();
   const scarfTailRef = useRef();
   const boltRef = useRef();
+  const companionRef = useRef();
 
   const jumpTimerRef = useRef(0);
   const [hovered, setHovered] = useState(false);
@@ -143,7 +146,7 @@ function SculptedWeatherCharacter({ category }) {
     if (jumpTimerRef.current > 0) {
       jumpTimerRef.current = Math.max(0, jumpTimerRef.current - delta * 1.4);
       const p = 1 - jumpTimerRef.current;
-      jumpY = Math.sin(p * Math.PI) * 0.35;
+      jumpY = Math.sin(p * Math.PI) * 0.38;
       jumpSpin = p * Math.PI * 2;
     }
 
@@ -159,6 +162,15 @@ function SculptedWeatherCharacter({ category }) {
         rootRef.current.position.y,
         -0.42 + baseBounce + jumpY,
         0.18
+      );
+
+      // Elastic squash & stretch synced with bounce/jump
+      const stretch = 1 + (baseBounce + jumpY) * 0.28;
+      const squash = 1 / Math.sqrt(stretch);
+      rootRef.current.scale.set(
+        THREE.MathUtils.lerp(rootRef.current.scale.x, squash, 0.2),
+        THREE.MathUtils.lerp(rootRef.current.scale.y, stretch, 0.2),
+        THREE.MathUtils.lerp(rootRef.current.scale.z, squash, 0.2)
       );
 
       const targetRotY = pointerX * 0.35 + Math.sin(t * 0.7) * 0.14 + jumpSpin;
@@ -177,11 +189,17 @@ function SculptedWeatherCharacter({ category }) {
       }
     }
 
-    // Head tracks pointer subtly
+    // Subtle breathing torso pulse
+    if (torsoRef.current) {
+      const breath = 1 + Math.sin(t * 2.4) * 0.025;
+      torsoRef.current.scale.set(1.05 * breath, 1, 0.92 * breath);
+    }
+
+    // Head tracks pointer subtly with playful tilt
     if (headGroupRef.current) {
       headGroupRef.current.rotation.y = THREE.MathUtils.lerp(
         headGroupRef.current.rotation.y,
-        pointerX * 0.32,
+        pointerX * 0.34,
         0.12
       );
       headGroupRef.current.rotation.x = THREE.MathUtils.lerp(
@@ -189,6 +207,17 @@ function SculptedWeatherCharacter({ category }) {
         -pointerY * 0.22 + (category === 'night' ? 0.12 : 0),
         0.12
       );
+      headGroupRef.current.rotation.z = THREE.MathUtils.lerp(
+        headGroupRef.current.rotation.z,
+        -pointerX * 0.14 + Math.sin(t * 1.4) * 0.05,
+        0.12
+      );
+    }
+
+    // Expressive mouth widens on hover or jump
+    if (mouthRef.current) {
+      const smileTarget = hovered || jumpTimerRef.current > 0 ? 1.28 : 1;
+      mouthRef.current.scale.x = THREE.MathUtils.lerp(mouthRef.current.scale.x, smileTarget, 0.18);
     }
 
     // Natural eye blink every ~3.4 seconds
@@ -244,6 +273,11 @@ function SculptedWeatherCharacter({ category }) {
       const flash = 0.2 + Math.pow(Math.max(0, Math.sin(t * 3.2)), 6) * 0.9;
       boltRef.current.material.emissiveIntensity = flash;
     }
+
+    if (companionRef.current) {
+      companionRef.current.position.y = 1.12 + Math.sin(t * 2.1) * 0.09;
+      companionRef.current.rotation.z = Math.sin(t * 1.2) * 0.15;
+    }
   });
 
   const handleClick = () => {
@@ -286,7 +320,7 @@ function SculptedWeatherCharacter({ category }) {
       </group>
 
       {/* Sculpted Torso / Coat */}
-      <mesh position={[0, 0.16, 0]} scale={[1.05, 1, 0.92]}>
+      <mesh ref={torsoRef} position={[0, 0.16, 0]} scale={[1.05, 1, 0.92]}>
         <capsuleGeometry args={[0.31, 0.42, 14, 24]} />
         <meshPhysicalMaterial
           color={pal.outfit}
@@ -500,6 +534,7 @@ function SculptedWeatherCharacter({ category }) {
 
         {/* Smile */}
         <mesh
+          ref={mouthRef}
           position={[0, -0.10, 0.35]}
           rotation={[0, 0, category === 'stormy' ? 0 : Math.PI]}
         >
@@ -559,6 +594,32 @@ function SculptedWeatherCharacter({ category }) {
       </group>
 
       {/* Atmospheric Side Props */}
+      {category === 'sunny' && (
+        <group ref={companionRef} position={[0.76, 1.12, -0.1]}>
+          <mesh>
+            <sphereGeometry args={[0.17, 20, 20]} />
+            <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.65} roughness={0.2} />
+          </mesh>
+          <mesh rotation={[Math.PI / 3, 0, 0]}>
+            <torusGeometry args={[0.25, 0.022, 10, 28]} />
+            <meshStandardMaterial color="#fde68a" emissive="#fbbf24" emissiveIntensity={0.4} />
+          </mesh>
+        </group>
+      )}
+
+      {category === 'night' && (
+        <group ref={companionRef} position={[0.74, 1.12, -0.1]}>
+          <mesh>
+            <sphereGeometry args={[0.15, 20, 20]} />
+            <meshStandardMaterial color="#e2e8f0" emissive="#93c5fd" emissiveIntensity={0.45} roughness={0.3} />
+          </mesh>
+          <mesh position={[-0.16, 0.14, 0.06]}>
+            <octahedronGeometry args={[0.055, 0]} />
+            <meshStandardMaterial color="#fef08a" emissive="#fde047" emissiveIntensity={0.7} />
+          </mesh>
+        </group>
+      )}
+
       {category === 'stormy' && (
         <group position={[0.76, 1.08, 0.05]}>
           <mesh ref={boltRef}>
