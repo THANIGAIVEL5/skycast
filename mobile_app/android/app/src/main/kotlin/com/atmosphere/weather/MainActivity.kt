@@ -4,7 +4,9 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
@@ -44,8 +46,10 @@ class MainActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, true)
         window.statusBarColor = Color.parseColor("#070B14")
         window.navigationBarColor = Color.parseColor("#070B14")
+        enableHighRefreshRate()
 
         webView = WebView(this).apply {
+            setLayerType(View.LAYER_TYPE_HARDWARE, null)
             setBackgroundColor(Color.parseColor("#070B14"))
             settings.apply {
                 javaScriptEnabled = true
@@ -149,6 +153,26 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         webView.destroy()
         super.onDestroy()
+    }
+
+    private fun enableHighRefreshRate() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            @Suppress("DEPRECATION")
+            val activeDisplay = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) display else windowManager.defaultDisplay
+            val currentMode = activeDisplay?.mode ?: return
+            val bestMode = activeDisplay.supportedModes
+                .filter {
+                    it.physicalWidth == currentMode.physicalWidth &&
+                        it.physicalHeight == currentMode.physicalHeight &&
+                        it.refreshRate in 30f..120f
+                }
+                .maxByOrNull { it.refreshRate }
+            if (bestMode != null && bestMode.modeId != currentMode.modeId) {
+                window.attributes = window.attributes.apply {
+                    preferredDisplayModeId = bestMode.modeId
+                }
+            }
+        }
     }
 
     fun applySystemBarAppearance(isLight: Boolean) {

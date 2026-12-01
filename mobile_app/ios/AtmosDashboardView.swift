@@ -30,8 +30,8 @@ struct AtmosDashboardView: View {
             VStack(spacing: 0) {
                 headerBar
                     .padding(.horizontal, 12)
-                    .padding(.top, 4)
-                    .padding(.bottom, 8)
+                    .padding(.top, 0)
+                    .padding(.bottom, 6)
 
                 Picker("View", selection: $selectedTab.animation(.spring(response: 0.24, dampingFraction: 0.84))) {
                     ForEach(AtmosTab.allCases, id: \.self) { tab in
@@ -40,7 +40,7 @@ struct AtmosDashboardView: View {
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 12)
-                .padding(.bottom, 8)
+                .padding(.bottom, 6)
 
                 if let error = vm.errorMessage {
                     HStack(spacing: 8) {
@@ -525,7 +525,7 @@ private struct AtmosBackdropView: View {
 
     var body: some View {
         let particleOpacity = colorScheme == .light ? 0.32 : (category == "night" ? 0.35 : 0.16)
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { ctx in
+        TimelineView(.animation) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             ZStack {
                 LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)

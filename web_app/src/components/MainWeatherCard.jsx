@@ -7,12 +7,12 @@ import WeatherOrb3D from './WeatherOrb3D';
 import { formatClockTime, formatTemp, mapWmoCondition, uvCategory } from '../utils/weatherUtils';
 
 const CATEGORY_GLOW = {
-  sunny:  'rgba(245, 184, 46, 0.45)',
-  rainy:  'rgba(71, 153, 245, 0.45)',
+  sunny: 'rgba(245, 184, 46, 0.45)',
+  rainy: 'rgba(71, 153, 245, 0.45)',
   stormy: 'rgba(140, 89, 242, 0.45)',
-  snowy:  'rgba(115, 199, 245, 0.45)',
+  snowy: 'rgba(115, 199, 245, 0.45)',
   cloudy: 'rgba(143, 163, 199, 0.35)',
-  night:  'rgba(122, 128, 224, 0.40)',
+  night: 'rgba(122, 128, 224, 0.40)',
 };
 
 export default function MainWeatherCard({ city, weather, unit }) {
@@ -23,9 +23,9 @@ export default function MainWeatherCard({ city, weather, unit }) {
 
   const updatedText = weather.fetchedAt
     ? new Date(weather.fetchedAt).toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
-      })
+      hour: '2-digit',
+      minute: '2-digit',
+    })
     : '--:--';
 
   return (
@@ -46,8 +46,8 @@ export default function MainWeatherCard({ city, weather, unit }) {
           flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '10px',
-          marginBottom: '14px',
+          gap: '8px',
+          marginBottom: '10px',
         }}
       >
         <div

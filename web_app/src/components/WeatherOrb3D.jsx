@@ -611,7 +611,12 @@ export default function WeatherOrb3D({ category = 'sunny', size = 164 }) {
         <Canvas
           camera={{ position: [0, 0.22, 3.5], fov: 42 }}
           dpr={isPhoneChip ? [1, 1.5] : [1, 2]}
-          gl={{ antialias: !isPhoneChip, powerPreference: isPhoneChip ? 'low-power' : 'high-performance' }}
+          frameloop="always"
+          gl={{
+            antialias: !isPhoneChip,
+            powerPreference: 'high-performance',
+            preserveDrawingBuffer: false,
+          }}
           onCreated={({ gl }) => {
             gl.domElement.addEventListener('webglcontextlost', (e) => {
               e.preventDefault();

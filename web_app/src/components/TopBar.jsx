@@ -64,8 +64,8 @@ export default function TopBar({
   }, [query]);
 
   const iconBtnStyle = {
-    width: 42,
-    height: 42,
+    width: 38,
+    height: 38,
     borderRadius: '999px',
     border: '1px solid var(--glass-border)',
     background: 'var(--pill-bg)',
@@ -81,13 +81,13 @@ export default function TopBar({
       <div
         className="glass-card"
         style={{
-          padding: '10px 14px',
-          borderRadius: '22px',
+          padding: '7px 12px',
+          borderRadius: '20px',
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '10px',
+          gap: '8px',
         }}
       >
         {/* Brand Liquid Logo + Horizontally scrollable pinned cities for phone ergonomics */}

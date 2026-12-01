@@ -276,58 +276,58 @@ export default function App() {
 
             {/* View Mode Switcher: Full Dashboard vs Compact Widget */}
             <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              padding: '4px',
-              borderRadius: '999px',
-              background: 'var(--pill-bg)',
-              border: '1px solid var(--glass-border)',
-              gap: '4px',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setViewMode('dashboard')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                border: 'none',
-                background: viewMode === 'dashboard' ? 'var(--pill-active)' : 'transparent',
-                color: 'var(--text-primary)',
-                fontSize: '12px',
-                fontWeight: viewMode === 'dashboard' ? 700 : 500,
-                cursor: 'pointer',
-              }}
-            >
-              <AnimatedUiIcon icon={LayoutDashboard} size={14} variant="pulse" />
-              <span>Dashboard</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('widget')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                border: 'none',
-                background: viewMode === 'widget' ? 'var(--pill-active)' : 'transparent',
-                color: 'var(--text-primary)',
-                fontSize: '12px',
-                fontWeight: viewMode === 'widget' ? 700 : 500,
-                cursor: 'pointer',
-              }}
-            >
-              <AnimatedUiIcon icon={Smartphone} size={14} variant="float" />
-              <span>Widget preview</span>
-            </button>
-          </div>
-        </div>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  padding: '4px',
+                  borderRadius: '999px',
+                  background: 'var(--pill-bg)',
+                  border: '1px solid var(--glass-border)',
+                  gap: '4px',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setViewMode('dashboard')}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '6px 14px',
+                    borderRadius: '999px',
+                    border: 'none',
+                    background: viewMode === 'dashboard' ? 'var(--pill-active)' : 'transparent',
+                    color: 'var(--text-primary)',
+                    fontSize: '12px',
+                    fontWeight: viewMode === 'dashboard' ? 700 : 500,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <AnimatedUiIcon icon={LayoutDashboard} size={14} variant="pulse" />
+                  <span>Dashboard</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('widget')}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '6px 14px',
+                    borderRadius: '999px',
+                    border: 'none',
+                    background: viewMode === 'widget' ? 'var(--pill-active)' : 'transparent',
+                    color: 'var(--text-primary)',
+                    fontSize: '12px',
+                    fontWeight: viewMode === 'widget' ? 700 : 500,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <AnimatedUiIcon icon={Smartphone} size={14} variant="float" />
+                  <span>Widget preview</span>
+                </button>
+              </div>
+            </div>
           </>
         )}
 

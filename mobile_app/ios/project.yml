@@ -22,6 +22,7 @@ targets:
       properties:
         CFBundleDisplayName: Atmos
         NSLocationWhenInUseUsageDescription: Atmos uses your location to show live local weather and air quality.
+        CADisableMinimumFrameDurationOnPhone: true
         UIStatusBarStyle: UIStatusBarStyleLightContent
         UILaunchScreen: {}
         CFBundleURLTypes:
